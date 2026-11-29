@@ -12,9 +12,12 @@ var knockback_force: float = 150.0
 
 # Добавляем ссылку на анимацию
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var health_bar: AnimatedSprite2D = $HealthBar
 
-func _ready() -> void:
-	player = get_tree().get_first_node_in_group("player")
+
+
+
+
 
 func _physics_process(delta: float) -> void:
 	if player != null:
@@ -63,8 +66,39 @@ func attack() -> void:
 	await get_tree().create_timer(attack_cooldown).timeout
 	can_attack = true
 
+func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player")
+	
+	# Проверка: видит ли скрипт ноду HealthBar?
+	if health_bar == null:
+		print("ОШИБКА: Нода HealthBar не найдена! Проверьте имя.")
+	else:
+		print("УСПЕХ: Нода HealthBar найдена!")
+		update_health_bar() # Вызываем функцию
+
 func take_damage(amount: int) -> void:
 	health -= amount
-	print("Зомби ранен! Осталось HP: ", health)
+	print("--- ЗОМБИ РАНЕН ---")
+	print("Текущее HP: ", health)
+	
+	# Проверка перед обновлением
+	if health_bar != null:
+		update_health_bar()
+	else:
+		print("ОШИБКА: Нода HealthBar равна null при попытке обновить!")
+		
 	if health <= 0:
 		queue_free()
+
+func update_health_bar() -> void:
+	var frame_index = int((1.0 - (float(health) / 40.0)) * 7)
+	frame_index = clamp(frame_index, 0, 7)
+	
+	# Убедимся, что анимация "hp" выбрана
+	health_bar.animation = "hp"
+	
+	# Устанавливаем нужный кадр
+	health_bar.frame = frame_index
+	
+	# Принудительно заставляем Godot обновить отрисовку
+	health_bar.set_frame_and_progress(frame_index, 0.0)
