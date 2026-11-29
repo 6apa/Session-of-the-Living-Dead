@@ -17,6 +17,9 @@ func _ready() -> void:
 	add_to_group("player")
 	current_health = max_health
 	hitbox.monitoring = false
+	
+	# Показываем полное здоровье при старте
+	update_ui_health() 
 
 func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -77,9 +80,21 @@ func attack() -> void:
 func take_damage(amount: int) -> void:
 	current_health -= amount
 	print("Игрок ранен! Здоровье: ", current_health)
+	
+	# Обновляем интерфейс
+	update_ui_health() 
+	
 	if current_health <= 0:
 		die()
 
 func die() -> void:
 	print("Игрок погиб!")
 	get_tree().reload_current_scene()
+	
+func update_ui_health() -> void:
+	# Находим интерфейс по группе "player_ui"
+	var ui = get_tree().get_first_node_in_group("player_ui")
+	
+	# Если интерфейс найден и у него есть нужная функция — передаем данные
+	if ui != null and ui.has_method("update_health"):
+		ui.update_health(current_health, max_health)
