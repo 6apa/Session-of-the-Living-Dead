@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://31gl4cevagrc" path="res://assets/sprites/Walk_Up-Sheet.png" id="4_8akj5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gyrss"]
-size = Vector2(15, 29)
+size = Vector2(31, 54)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bj7e2"]
 atlas = ExtResource("2_nh4ur")
@@ -153,16 +153,19 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wv3h0"]
-size = Vector2(46, 43)
+size = Vector2(88, 73)
 
 [node name="Player" type="CharacterBody2D" unique_id=509145418 groups=["player"]]
+y_sort_enabled = true
 script = ExtResource("1_635qg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=680823671]
-position = Vector2(-0.5, 1.5)
+position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_gyrss")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1402720077]
+position = Vector2(2.2737368e-13, 0)
+scale = Vector2(2.046875, 2.1875)
 sprite_frames = SubResource("SpriteFrames_wv3h0")
 animation = &"walk_up"
 
@@ -172,6 +175,6 @@ animation = &"walk_up"
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=153788957]
-position = Vector2(0, 1)
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_wv3h0")
 debug_color = Color(0.74612075, 0.46286565, 1.92523e-07, 0.41960785)
