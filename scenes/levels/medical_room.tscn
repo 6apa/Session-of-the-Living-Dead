@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://mcfxuxuujevq" path="res://assets/ui/MedicalRoom.jpg" id="1_txi5w"]
 [ext_resource type="PackedScene" uid="uid://dee7hi2j3ud03" path="res://scenes/entities/player/player.tscn" id="2_y6m3j"]
 [ext_resource type="PackedScene" uid="uid://lotchvd5xus7" path="res://scenes/entities/enemies/zombie.tscn" id="3_xxk8o"]
+
 [ext_resource type="PackedScene" uid="uid://bnny74kkr43tv" path="res://scenes/entities/npc/doctor.tscn" id="4_xxk8o"]
 [ext_resource type="Texture2D" uid="uid://feg4j63g7j3h" path="res://assets/ui/Shirm.jpg" id="4_y6m3j"]
 
@@ -41,6 +42,8 @@ b = Vector2(-268, 107)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_cmax4"]
 a = Vector2(-252, -1)
 b = Vector2(-225, -71)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2vsc"]
+size = Vector2(24.771881, 84.98088)
 
 [node name="MedicalRoom" type="Node2D" unique_id=1021142868]
 
@@ -163,6 +166,10 @@ shape = SubResource("SegmentShape2D_cmax4")
 
 [node name="Doctor" parent="Walls" unique_id=1874723239 instance=ExtResource("4_xxk8o")]
 position = Vector2(-197, -79)
+[node name="CollisionShape2D26" type="CollisionShape2D" parent="Walls" unique_id=598067591]
+position = Vector2(-238.58424, -34.263924)
+skew = 0.24085546
+shape = SubResource("RectangleShape2D_c2vsc")
 
 [node name="Screen" type="Sprite2D" parent="." unique_id=1516420025]
 z_index = 1
