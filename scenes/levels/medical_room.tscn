@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://caypvnhgyyanc" path="res://scenes/ui/phone_menu.tscn" id="6_oov6s"]
 [ext_resource type="Script" uid="uid://cc3vdwioftrvo" path="res://scenes/levels/save_computer_zone.gd" id="7_j6yjp"]
 [ext_resource type="PackedScene" uid="uid://c1qfrau265wgu" path="res://scenes/ui/save_slots_menu.tscn" id="8_5l34h"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wv3h0"]
 size = Vector2(1507, 50)
 
@@ -184,7 +183,6 @@ position = Vector2(-374, 35)
 texture = ExtResource("4_y6m3j")
 
 [node name="PhoneMenu" parent="." unique_id=275699876 instance=ExtResource("6_oov6s")]
-
 [node name="SaveComputerZone" type="Area2D" parent="." unique_id=1233369841]
 script = ExtResource("7_j6yjp")
 

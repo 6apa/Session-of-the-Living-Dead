@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dee7hi2j3ud03" path="res://scenes/entities/player/player.tscn" id="1_72ix8"]
 [ext_resource type="PackedScene" uid="uid://lotchvd5xus7" path="res://scenes/entities/enemies/zombie.tscn" id="2_2vj2h"]
 [ext_resource type="Script" uid="uid://btw64x4me44xr" path="res://scenes/ui/ui_manager.gd" id="3_j4d2a"]
+[ext_resource type="PackedScene" uid="uid://caypvnhgyyanc" path="res://scenes/ui/phone_menu.tscn" id="3_u81e1"]
 [ext_resource type="Texture2D" uid="uid://ccqy6s1xwwtcw" path="res://assets/ui/hud.png" id="4_u81e1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b6bv0"]
@@ -82,6 +83,8 @@ position = Vector2(590, 584)
 
 [node name="Zombie" parent="." unique_id=246737521 instance=ExtResource("2_2vj2h")]
 position = Vector2(117, 124)
+
+[node name="PhoneMenu" parent="." unique_id=275699876 instance=ExtResource("3_u81e1")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=932887674 groups=["player_ui"]]
 script = ExtResource("3_j4d2a")

@@ -14,6 +14,22 @@ extends CanvasLayer
 @onready var exit_button: BaseButton = get_node_or_null("PhoneRoot/GridContainer/Exit")
 
 var _slots_menu: Node = null
+
+@onready var dimmer: CanvasItem = $Dimmer
+@onready var phone_root: Control = $PhoneRoot
+@onready var icons_grid: GridContainer = $PhoneRoot/GridContainer
+
+@onready var load_button: BaseButton = $PhoneRoot/GridContainer/Load
+@onready var exit_button: BaseButton = $PhoneRoot/GridContainer/Exit
+# Остальные кнопки из сетки можно дописать сюда, когда появится их логика:
+# @onready var quest_button: BaseButton = $PhoneRoot/GridContainer/Quest
+# @onready var email_button: BaseButton = $PhoneRoot/GridContainer/Email
+# @onready var backpack_button: BaseButton = $PhoneRoot/GridContainer/Backpack
+# @onready var map_button: BaseButton = $PhoneRoot/GridContainer/Map
+# @onready var character_button: BaseButton = $PhoneRoot/GridContainer/Main_Character
+# @onready var internet_button: BaseButton = $PhoneRoot/GridContainer/Internet
+# @onready var settings_button: BaseButton = $PhoneRoot/GridContainer/Settings
+
 var _is_open: bool = false
 var _open_pos: Vector2
 var _closed_pos: Vector2
@@ -29,6 +45,12 @@ func _ready() -> void:
 		phone_root.position = _closed_pos
 		phone_root.visible = false
 
+	_open_pos = phone_root.position
+	_closed_pos = _open_pos + Vector2(0.0, offscreen_offset_y)
+
+	_is_open = false
+	phone_root.position = _closed_pos
+	phone_root.visible = false
 	if dimmer:
 		dimmer.modulate.a = 0.0
 		dimmer.visible = false
@@ -103,6 +125,7 @@ func toggle_phone() -> void:
 
 func open_phone() -> void:
 	if _is_open or not phone_root:
+	if _is_open:
 		return
 	_is_open = true
 	get_tree().paused = true
@@ -126,6 +149,7 @@ func open_phone() -> void:
 
 func close_phone() -> void:
 	if not _is_open or not phone_root:
+	if not _is_open:
 		return
 	_is_open = false
 
@@ -155,6 +179,8 @@ func _on_load_pressed() -> void:
 		if "pause_while_open" in _slots_menu:
 			_slots_menu.pause_while_open = false
 		_slots_menu.open_load_menu()
+	# Подключи сюда свой менеджер загрузок/сохранений, когда будет готов
+	close_phone()
 
 
 func _on_exit_pressed() -> void:
