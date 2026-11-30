@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bs3d11gh0e8eb" path="res://scenes/entities/enemies/zombie.gd" id="1_q33wv"]
 [ext_resource type="Texture2D" uid="uid://da0e30mb56hsi" path="res://assets/sprites/photo_2026-11-24_20-02-14 (1).png" id="2_q33wv"]
-[ext_resource type="Texture2D" uid="uid://bl623ioctjbtu" path="res://assets/ui/hud.png" id="4_3mxdd"]
+[ext_resource type="Texture2D" uid="uid://ccqy6s1xwwtcw" path="res://assets/ui/hud.png" id="4_3mxdd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_07ee4"]
 atlas = ExtResource("2_q33wv")
@@ -55,7 +55,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gyrss"]
-size = Vector2(19, 32)
+size = Vector2(32.5, 67)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rv0wt"]
 atlas = ExtResource("4_3mxdd")
@@ -172,21 +172,20 @@ animations = [{
 script = ExtResource("1_q33wv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=399995815]
-position = Vector2(3.5762787e-07, 15.500002)
-scale = Vector2(0.5625, 0.65079373)
+scale = Vector2(1.46875, 1.4285713)
 sprite_frames = SubResource("SpriteFrames_wv3h0")
 animation = &"walk"
 frame = 4
 frame_progress = 0.25920275
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=44829705]
-position = Vector2(-1.5, 16)
+position = Vector2(-1.25, 1.5)
 shape = SubResource("RectangleShape2D_gyrss")
 
 [node name="HealthBar" type="AnimatedSprite2D" parent="." unique_id=682830852]
 z_index = 10
 z_as_relative = false
-position = Vector2(-2.0000038, -4)
-scale = Vector2(0.3871666, 0.28125)
+position = Vector2(-1.0000001, -42)
+scale = Vector2(0.46441665, 0.4453124)
 sprite_frames = SubResource("SpriteFrames_gyrss")
 animation = &"hp"

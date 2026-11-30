@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://2nvdiavvmy75"]
+
+[ext_resource type="Texture2D" uid="uid://mcfxuxuujevq" path="res://assets/ui/MedicalRoom.jpg" id="1_txi5w"]
+[ext_resource type="PackedScene" uid="uid://dee7hi2j3ud03" path="res://scenes/entities/player/player.tscn" id="2_y6m3j"]
+[ext_resource type="PackedScene" uid="uid://lotchvd5xus7" path="res://scenes/entities/enemies/zombie.tscn" id="3_xxk8o"]
+[ext_resource type="Texture2D" uid="uid://feg4j63g7j3h" path="res://assets/ui/Shirm.jpg" id="4_y6m3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wv3h0"]
+size = Vector2(1507, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gyrss"]
+size = Vector2(85, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cmax4"]
+size = Vector2(61.01751, 78.7242)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_juqna"]
+size = Vector2(63, 35.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhlua"]
+size = Vector2(56.77806, 200.89073)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6pqme"]
+size = Vector2(342, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4e5sf"]
+size = Vector2(28.937752, 54.00727)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_25qq7"]
+size = Vector2(173.64319, 129.75023)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wv3h0"]
+a = Vector2(-62, -63)
+b = Vector2(-77, 34)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_gyrss"]
+a = Vector2(-477, 103)
+b = Vector2(-268, 107)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2vsc"]
+size = Vector2(24.771881, 84.98088)
+
+[node name="MedicalRoom" type="Node2D" unique_id=1021142868]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=372402408]
+texture = ExtResource("1_txi5w")
+
+[node name="Player" parent="." unique_id=509145418 instance=ExtResource("2_y6m3j")]
+
+[node name="Zombie" parent="." unique_id=246737521 instance=ExtResource("3_xxk8o")]
+position = Vector2(326, -71)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1485364087]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=676762541]
+position = Vector2(-34, -99)
+shape = SubResource("RectangleShape2D_wv3h0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=590091427]
+position = Vector2(-537, 156)
+rotation = 1.9338248
+shape = SubResource("RectangleShape2D_wv3h0")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls" unique_id=387040725]
+position = Vector2(-18, 333)
+rotation = -6.2831855
+shape = SubResource("RectangleShape2D_wv3h0")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls" unique_id=1517258620]
+position = Vector2(421.00003, -89.00001)
+rotation = -5.1539574
+shape = SubResource("RectangleShape2D_wv3h0")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Walls" unique_id=207043580]
+position = Vector2(16, -31.5)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_gyrss")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Walls" unique_id=1638882041]
+position = Vector2(-134.43578, -36.22588)
+scale = Vector2(1, 0.9999999)
+skew = 0.24085546
+shape = SubResource("RectangleShape2D_cmax4")
+
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="Walls" unique_id=1867127580]
+position = Vector2(-147, -74)
+shape = SubResource("RectangleShape2D_juqna")
+
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="Walls" unique_id=817621651]
+position = Vector2(396, 225.25)
+shape = SubResource("RectangleShape2D_juqna")
+
+[node name="CollisionShape2D27" type="CollisionShape2D" parent="Walls" unique_id=1226977479]
+position = Vector2(397, 264.375)
+shape = SubResource("RectangleShape2D_juqna")
+
+[node name="CollisionShape2D17" type="CollisionShape2D" parent="Walls" unique_id=487632198]
+position = Vector2(460, 225)
+shape = SubResource("RectangleShape2D_juqna")
+
+[node name="CollisionShape2D18" type="CollisionShape2D" parent="Walls" unique_id=585904189]
+position = Vector2(523, 226)
+shape = SubResource("RectangleShape2D_juqna")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Walls" unique_id=500774354]
+position = Vector2(-500.3078, 176.8555)
+rotation = 0.3839724
+shape = SubResource("RectangleShape2D_bhlua")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Walls" unique_id=183762705]
+position = Vector2(59, 257)
+shape = SubResource("RectangleShape2D_6pqme")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Walls" unique_id=1676500956]
+position = Vector2(-31, 187.02908)
+shape = SubResource("RectangleShape2D_4e5sf")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="Walls" unique_id=212835302]
+position = Vector2(149, 190.01454)
+shape = SubResource("RectangleShape2D_4e5sf")
+
+[node name="CollisionShape2D20" type="CollisionShape2D" parent="Walls" unique_id=1296624199]
+position = Vector2(417, -74)
+shape = SubResource("RectangleShape2D_4e5sf")
+
+[node name="CollisionShape2D22" type="CollisionShape2D" parent="Walls" unique_id=1984942440]
+position = Vector2(-424, 237)
+shape = SubResource("RectangleShape2D_4e5sf")
+
+[node name="CollisionShape2D23" type="CollisionShape2D" parent="Walls" unique_id=735921355]
+position = Vector2(-383.06226, 236.00363)
+shape = SubResource("RectangleShape2D_4e5sf")
+
+[node name="CollisionShape2D21" type="CollisionShape2D" parent="Walls" unique_id=715643613]
+position = Vector2(427.749, 14.000002)
+scale = Vector2(1, 0.99999994)
+skew = -0.32114077
+shape = SubResource("RectangleShape2D_4e5sf")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="Walls" unique_id=476833619]
+position = Vector2(-226.02248, 249.875)
+scale = Vector2(1, 0.99999964)
+skew = 0.0017453432
+shape = SubResource("RectangleShape2D_25qq7")
+
+[node name="CollisionShape2D25" type="CollisionShape2D" parent="Walls" unique_id=1298747751]
+position = Vector2(-343.01004, -97.25)
+scale = Vector2(1, 0.99999976)
+skew = 0.0017453432
+shape = SubResource("RectangleShape2D_25qq7")
+
+[node name="CollisionShape2D19" type="CollisionShape2D" parent="Walls" unique_id=775557221]
+shape = SubResource("SegmentShape2D_wv3h0")
+
+[node name="CollisionShape2D24" type="CollisionShape2D" parent="Walls" unique_id=920799274]
+shape = SubResource("SegmentShape2D_gyrss")
+
+[node name="CollisionShape2D26" type="CollisionShape2D" parent="Walls" unique_id=598067591]
+position = Vector2(-238.58424, -34.263924)
+skew = 0.24085546
+shape = SubResource("RectangleShape2D_c2vsc")
+
+[node name="Screen" type="Sprite2D" parent="." unique_id=1516420025]
+z_index = 1
+position = Vector2(-374, 35)
+texture = ExtResource("4_y6m3j")
