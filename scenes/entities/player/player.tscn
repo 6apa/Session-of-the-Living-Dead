@@ -160,6 +160,7 @@ y_sort_enabled = true
 script = ExtResource("1_635qg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=680823671]
+position = Vector2(-0.5, 4)
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_gyrss")
 
