@@ -163,6 +163,7 @@ func _on_load_pressed() -> void:
 		if "pause_while_open" in _slots_menu:
 			_slots_menu.pause_while_open = false
 		_slots_menu.open_load_menu()
+	close_phone()
 
 
 func _on_exit_pressed() -> void:
