@@ -4,6 +4,16 @@ extends CanvasLayer
 @export var offscreen_offset_y: float = 650.0
 @export var main_menu_scene_path: String = "res://scenes/ui/main_menu.tscn"
 @export var hover_color: Color = Color(0.65, 0.65, 0.65, 1.0)
+@export var slots_menu_scene: PackedScene
+
+@onready var dimmer: CanvasItem = get_node_or_null("Dimmer")
+@onready var phone_root: Control = get_node_or_null("PhoneRoot")
+@onready var icons_grid: GridContainer = get_node_or_null("PhoneRoot/GridContainer")
+
+@onready var load_button: BaseButton = get_node_or_null("PhoneRoot/GridContainer/Load")
+@onready var exit_button: BaseButton = get_node_or_null("PhoneRoot/GridContainer/Exit")
+
+var _slots_menu: Node = null
 
 @onready var dimmer: CanvasItem = $Dimmer
 @onready var phone_root: Control = $PhoneRoot
@@ -28,6 +38,13 @@ var _tween: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if phone_root:
+		_open_pos = phone_root.position
+		_closed_pos = _open_pos + Vector2(0.0, offscreen_offset_y)
+		_is_open = false
+		phone_root.position = _closed_pos
+		phone_root.visible = false
+
 	_open_pos = phone_root.position
 	_closed_pos = _open_pos + Vector2(0.0, offscreen_offset_y)
 
@@ -40,6 +57,28 @@ func _ready() -> void:
 
 	_connect_buttons()
 	_setup_hover_effects()
+	_ensure_slots_menu.call_deferred()
+
+
+func _ensure_slots_menu() -> void:
+	if _slots_menu and is_instance_valid(_slots_menu):
+		return
+
+	var root: Node = get_tree().root
+	_slots_menu = root.get_node_or_null("SaveSlotsMenus")
+	if _slots_menu == null:
+		_slots_menu = root.get_node_or_null("SaveSlotsMenu")
+
+	if _slots_menu == null:
+		var packed: PackedScene = slots_menu_scene
+		if packed == null and ResourceLoader.exists("res://scenes/ui/save_slots_menu.tscn"):
+			packed = load("res://scenes/ui/save_slots_menu.tscn") as PackedScene
+		if packed:
+			_slots_menu = packed.instantiate()
+			root.add_child.call_deferred(_slots_menu)
+
+	if _slots_menu and "pause_while_open" in _slots_menu:
+		_slots_menu.pause_while_open = false
 
 
 func _connect_buttons() -> void:
@@ -70,6 +109,8 @@ func _on_button_hover_exit(btn: BaseButton) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _slots_menu and _slots_menu.visible:
+		return
 	if event.is_action_pressed("ui_cancel") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE):
 		toggle_phone()
 		get_viewport().set_input_as_handled()
@@ -83,6 +124,7 @@ func toggle_phone() -> void:
 
 
 func open_phone() -> void:
+	if _is_open or not phone_root:
 	if _is_open:
 		return
 	_is_open = true
@@ -106,6 +148,7 @@ func open_phone() -> void:
 
 
 func close_phone() -> void:
+	if not _is_open or not phone_root:
 	if not _is_open:
 		return
 	_is_open = false
@@ -131,6 +174,11 @@ func close_phone() -> void:
 
 
 func _on_load_pressed() -> void:
+	_ensure_slots_menu()
+	if _slots_menu and _slots_menu.has_method("open_load_menu"):
+		if "pause_while_open" in _slots_menu:
+			_slots_menu.pause_while_open = false
+		_slots_menu.open_load_menu()
 	# Подключи сюда свой менеджер загрузок/сохранений, когда будет готов
 	close_phone()
 

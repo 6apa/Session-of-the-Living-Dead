@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c1qfrau265wgu"]
+
+[ext_resource type="Script" uid="uid://o3b882fq40n3" path="res://scenes/ui/save_slots_menu.gd" id="1_0xxqh"]
+
+[node name="SaveSlotsMenus" type="CanvasLayer" unique_id=1135126986]
+script = ExtResource("1_0xxqh")
