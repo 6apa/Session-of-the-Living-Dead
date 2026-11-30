@@ -1,6 +1,7 @@
 extends Control
 
 @export var game_scene: PackedScene
+@export var slots_menu_scene: PackedScene = preload("res://scenes/ui/save_slots_menu.tscn")
 @export var repo_owner: String = "6apa"
 @export var repo_name: String = "Session-of-the-Living-Dead"
 
@@ -29,19 +30,24 @@ const FALLBACK_CONTRIBUTORS := [
 @onready var back_btn: Button = get_node_or_null("CreditsPanel/BackButton")
 @onready var start_sound: AudioStreamPlayer2D = get_node_or_null("StartGameSound")
 
+var _slots_menu: Node = null
 var _stats_loaded: bool = false
 var _is_starting_game: bool = false
 
 func _ready() -> void:
-	continue_btn.disabled = true
+	get_tree().paused = false
 	credits_panel.visible = false
 	menu_buttons_box.visible = true
 
 	if credits_label:
 		credits_label.bbcode_enabled = true
 
+	_ensure_slots_menu()
+	_refresh_save_buttons()
+
+	continue_btn.pressed.connect(_on_continue_pressed)
 	new_game_btn.pressed.connect(_on_new_game_pressed)
-	load_btn.pressed.connect(_on_placeholder_pressed.bind("Загрузить"))
+	load_btn.pressed.connect(_on_load_pressed)
 	settings_btn.pressed.connect(_on_placeholder_pressed.bind("Настройки"))
 	credits_btn.pressed.connect(_on_credits_pressed)
 	quit_btn.pressed.connect(_on_quit_pressed)
@@ -52,7 +58,56 @@ func _ready() -> void:
 	if http_request:
 		http_request.request_completed.connect(_on_contributors_request_completed)
 
+func _ensure_slots_menu() -> void:
+	_slots_menu = get_node_or_null("SaveSlotsMenus")
+	if _slots_menu == null:
+		_slots_menu = get_node_or_null("SaveSlotsMenu")
+	if _slots_menu == null and slots_menu_scene:
+		_slots_menu = slots_menu_scene.instantiate()
+		add_child(_slots_menu)
+	if _slots_menu and "pause_while_open" in _slots_menu:
+		_slots_menu.pause_while_open = false
+
+func _refresh_save_buttons() -> void:
+	var has_saves: bool = SaveManager.has_any_save()
+	continue_btn.disabled = not has_saves
+	load_btn.disabled = not has_saves
+
+func _on_continue_pressed() -> void:
+	if _is_starting_game:
+		return
+	if not SaveManager.has_any_save():
+		_refresh_save_buttons()
+		return
+
+	_is_starting_game = true
+	continue_btn.disabled = true
+	new_game_btn.disabled = true
+	load_btn.disabled = true
+
+	if start_sound and start_sound.stream:
+		_play_detached_sound(start_sound)
+
+	if not SaveManager.load_latest():
+		_is_starting_game = false
+		_refresh_save_buttons()
+
+func _on_load_pressed() -> void:
+	if _is_starting_game:
+		return
+	_ensure_slots_menu()
+	if _slots_menu and _slots_menu.has_method("open_load_menu"):
+		_slots_menu.open_load_menu()
+		await _wait_slots_closed()
+		_refresh_save_buttons()
+
+func _wait_slots_closed() -> void:
+	while _slots_menu and is_instance_valid(_slots_menu) and _slots_menu.visible:
+		await get_tree().process_frame
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _slots_menu and _slots_menu.visible:
+		return
 	if credits_panel.visible and event.is_action_pressed("ui_cancel"):
 		_close_credits()
 		accept_event()

@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bnny74kkr43tv" path="res://scenes/entities/npc/doctor.tscn" id="4_xxk8o"]
 [ext_resource type="Texture2D" uid="uid://feg4j63g7j3h" path="res://assets/ui/Shirm.jpg" id="4_y6m3j"]
 [ext_resource type="PackedScene" uid="uid://caypvnhgyyanc" path="res://scenes/ui/phone_menu.tscn" id="6_oov6s"]
+[ext_resource type="Script" uid="uid://cc3vdwioftrvo" path="res://scenes/levels/save_computer_zone.gd" id="7_j6yjp"]
+[ext_resource type="PackedScene" uid="uid://c1qfrau265wgu" path="res://scenes/ui/save_slots_menu.tscn" id="8_5l34h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wv3h0"]
 size = Vector2(1507, 50)
@@ -45,6 +47,9 @@ b = Vector2(-225, -71)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c2vsc"]
 size = Vector2(24.771881, 84.98088)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nls0"]
+size = Vector2(38, 59)
 
 [node name="MedicalRoom" type="Node2D" unique_id=1021142868]
 
@@ -179,3 +184,12 @@ position = Vector2(-374, 35)
 texture = ExtResource("4_y6m3j")
 
 [node name="PhoneMenu" parent="." unique_id=275699876 instance=ExtResource("6_oov6s")]
+
+[node name="SaveComputerZone" type="Area2D" parent="." unique_id=1233369841]
+script = ExtResource("7_j6yjp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SaveComputerZone" unique_id=2132149052]
+position = Vector2(458, 213.5)
+shape = SubResource("RectangleShape2D_7nls0")
+
+[node name="SaveSlotsMenus" parent="." unique_id=1135126986 instance=ExtResource("8_5l34h")]

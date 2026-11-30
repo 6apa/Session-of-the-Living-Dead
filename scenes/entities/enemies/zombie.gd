@@ -14,11 +14,6 @@ var knockback_force: float = 150.0
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_bar: AnimatedSprite2D = $HealthBar
 
-
-
-
-
-
 func _physics_process(delta: float) -> void:
 	if player != null:
 		var distance = global_position.distance_to(player.global_position)
@@ -67,6 +62,7 @@ func attack() -> void:
 	can_attack = true
 
 func _ready() -> void:
+	add_to_group("enemy")
 	player = get_tree().get_first_node_in_group("player")
 	
 	# Проверка: видит ли скрипт ноду HealthBar?
@@ -88,6 +84,9 @@ func take_damage(amount: int) -> void:
 		print("ОШИБКА: Нода HealthBar равна null при попытке обновить!")
 		
 	if health <= 0:
+		if Engine.has_singleton("SaveManager") or has_node("/root/SaveManager"):
+			if SaveManager.has_method("register_dead_enemy"):
+				SaveManager.register_dead_enemy(self)
 		queue_free()
 
 func update_health_bar() -> void:
