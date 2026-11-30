@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://caypvnhgyyanc"]
+
+[ext_resource type="Script" uid="uid://k26182n4bdt3" path="res://scenes/ui/phone_menu.gd" id="1_2so2y"]
+[ext_resource type="Texture2D" uid="uid://twt7oswqtg5l" path="res://assets/ui/Smartphone.png" id="1_qwwnh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nls0"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(143.4, 384, 48, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iny24"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(16.044777, 67.77287, 13.101662, 12.432022)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glf5r"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(15.701529, 51.75561, 13.918484, 12.9725685)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1dfp"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(15.947222, 35.662746, 13.918484, 12.9725685)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ech3m"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(16.107634, 20.07952, 13.918484, 12.9725685)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md20n"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(15.701529, 3.8770065, 13.918484, 12.9725685)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1f55"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(15.610689, 83.61764, 13.918484, 12.9725685)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fyoeh"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(15.783196, 99.85651, 13.553468, 12.432022)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f72g"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(15.667067, 116.49602, 13.220205, 12.106918)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_un4fp"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(16.05261, 131.9178, 13.220205, 12.106918)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6r1n"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(112.7386, 27.371103, 7.241638, 7.241638)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t44rt"]
+atlas = ExtResource("1_qwwnh")
+region = Rect2(110.93074, 105.82294, 9.067299, 7.5808563)
+
+[node name="PhoneMenu" type="CanvasLayer" unique_id=275699876]
+process_mode = 3
+layer = 10
+script = ExtResource("1_2so2y")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=424310]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 3.0
+offset_right = -2.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.53333336)
+
+[node name="PhoneRoot" type="Control" parent="." unique_id=424816838]
+custom_minimum_size = Vector2(320, 520)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PhoneBody" type="TextureRect" parent="PhoneRoot" unique_id=1011746219]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -3.0
+offset_right = 2.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_7nls0")
+stretch_mode = 5
+
+[node name="GridContainer" type="GridContainer" parent="PhoneRoot" unique_id=1398092500]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -362.0
+offset_right = -56.0
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="Quest" type="TextureButton" parent="PhoneRoot/GridContainer" unique_id=1095849020]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_iny24")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Email" type="TextureButton" parent="PhoneRoot/GridContainer" unique_id=1569408735]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_glf5r")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Backpack" type="TextureButton" parent="PhoneRoot/GridContainer" unique_id=251033192]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_i1dfp")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Map" type="TextureButton" parent="PhoneRoot/GridContainer" unique_id=1485595773]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_ech3m")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Main_Character" type="TextureButton" parent="PhoneRoot/GridContainer" unique_id=866551358]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_md20n")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Internet" type="TextureButton" parent="PhoneRoot/GridContainer" unique_id=924395528]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_f1f55")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Settings" type="TextureButton" parent="PhoneRoot/GridContainer" unique_id=1822722142]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_fyoeh")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Load" type="TextureButton" parent="PhoneRoot/GridContainer" unique_id=146193418]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_2f72g")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Exit" type="TextureButton" parent="PhoneRoot/GridContainer" unique_id=624936634]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_un4fp")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="GridContainer2" type="GridContainer" parent="PhoneRoot" unique_id=1120364215]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 215.0
+offset_top = 64.0
+offset_right = 290.0
+offset_bottom = 96.0
+columns = 5
+
+[node name="TextureRect2" type="TextureRect" parent="PhoneRoot/GridContainer2" unique_id=1608025348]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("AtlasTexture_k6r1n")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="PhoneRoot/GridContainer2" unique_id=1091754824]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("AtlasTexture_t44rt")
+expand_mode = 1
+stretch_mode = 5
