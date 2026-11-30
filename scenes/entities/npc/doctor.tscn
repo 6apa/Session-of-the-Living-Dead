@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bnny74kkr43tv"]
+
+[ext_resource type="Texture2D" uid="uid://bstts5mcyrja3" path="res://assets/ui/Doctor.png" id="1_54hn1"]
+[ext_resource type="Script" uid="uid://pglbilpraexf" path="res://scenes/entities/npc/doctor.gd" id="1_xevew"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wv3h0"]
+size = Vector2(27, 78)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wv3h0"]
+radius = 85.02353
+
+[node name="Doctor" type="CharacterBody2D" unique_id=1874723239]
+script = ExtResource("1_xevew")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1018498208]
+scale = Vector2(0.1, 0.101)
+texture = ExtResource("1_54hn1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1850233367]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_wv3h0")
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=1554817062]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=321699731]
+shape = SubResource("CircleShape2D_wv3h0")
