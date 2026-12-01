@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://caypvnhgyyanc" path="res://scenes/ui/phone_menu.tscn" id="6_oov6s"]
 [ext_resource type="Script" uid="uid://cc3vdwioftrvo" path="res://scenes/levels/save_computer_zone.gd" id="7_j6yjp"]
 [ext_resource type="PackedScene" uid="uid://c1qfrau265wgu" path="res://scenes/ui/save_slots_menu.tscn" id="8_5l34h"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wv3h0"]
 size = Vector2(1507, 50)
 
@@ -43,9 +44,6 @@ b = Vector2(-268, 107)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_cmax4"]
 a = Vector2(-252, -1)
 b = Vector2(-225, -71)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2vsc"]
-size = Vector2(24.771881, 84.98088)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7nls0"]
 size = Vector2(38, 59)
@@ -172,17 +170,13 @@ shape = SubResource("SegmentShape2D_cmax4")
 [node name="Doctor" parent="Walls" unique_id=1874723239 instance=ExtResource("4_xxk8o")]
 position = Vector2(-197, -79)
 
-[node name="CollisionShape2D26" type="CollisionShape2D" parent="Walls" unique_id=598067591]
-position = Vector2(-238.58424, -34.263924)
-skew = 0.24085546
-shape = SubResource("RectangleShape2D_c2vsc")
-
 [node name="Screen" type="Sprite2D" parent="." unique_id=1516420025]
 z_index = 1
 position = Vector2(-374, 35)
 texture = ExtResource("4_y6m3j")
 
 [node name="PhoneMenu" parent="." unique_id=275699876 instance=ExtResource("6_oov6s")]
+
 [node name="SaveComputerZone" type="Area2D" parent="." unique_id=1233369841]
 script = ExtResource("7_j6yjp")
 

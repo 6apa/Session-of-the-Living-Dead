@@ -25,6 +25,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		start_dialogue()
 
 func start_dialogue() -> void:
-	print("====================================")
-	print(npc_name, ": ", dialogue_text)
-	print("====================================")
+	# Проверяем, что окно еще не открыто, чтобы не запускать его дважды
+	if not DialogueUI.visible:
+		DialogueUI.show_dialogue(npc_name, dialogue_text)
+		get_viewport().set_input_as_handled()
