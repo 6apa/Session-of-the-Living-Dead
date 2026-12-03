@@ -79,9 +79,14 @@ func take_damage(amount: int) -> void:
 
 func die() -> void:
 	print("Игрок погиб!")
-	get_tree().reload_current_scene()
+	# Вызываем экран смерти вместо перезапуска
+	DeathScreen.show_death_screen()
 
 func update_ui_health() -> void:
+	# Находим интерфейс по группе "player_ui"
 	var ui = get_tree().get_first_node_in_group("player_ui")
+	
+	# Если интерфейс найден — показываем его и передаем данные
 	if ui != null and ui.has_method("update_health"):
+		ui.show() # <--- ВОТ ЭТА СТРОКА покажет HUD, когда игрок появится
 		ui.update_health(current_health, max_health)

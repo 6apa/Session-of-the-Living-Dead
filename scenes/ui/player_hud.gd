@@ -4,16 +4,8 @@ extends CanvasLayer
 @onready var health_text: Label = $HealthText
 
 func _ready() -> void:
-	# Эта проверка поможет нам понять, видит ли скрипт ноды
-	if health_bar == null:
-		print("ОШИБКА: Скрипт не нашел ноду HealthBar! Проверьте имя.")
-	else:
-		print("УСПЕХ: Нода HealthBar найдена!")
-		
-	if health_text == null:
-		print("ОШИБКА: Скрипт не нашел ноду HealthText! Проверьте имя.")
-	else:
-		print("УСПЕХ: Нода HealthText найдена!")
+# Прячем HUD сразу при загрузке игры (чтобы его не было в меню)
+	hide()
 
 # Эта функция вызывается из скрипта игрока
 func update_health(current_hp: int, max_hp: int) -> void:

@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 SaveManager="*uid://brku170bjeww7"
 DialogueUI="*uid://b474sdc7wxeae"
+DeathScreen="*uid://byettbmn7yy1v"
+PlayerHud="*uid://cqeoe63tyggd0"
 
 [display]
 

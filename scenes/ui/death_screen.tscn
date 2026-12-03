@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://byettbmn7yy1v"]
+
+[ext_resource type="Texture2D" uid="uid://dovpso5xfonsk" path="res://assets/ui/death_bg.jpg" id="1_j0ehl"]
+[ext_resource type="Script" uid="uid://cyqtc15moocjj" path="res://scenes/ui/death_screen.gd" id="1_njuei"]
+
+[node name="DeathScreen" type="CanvasLayer" unique_id=2010472305]
+process_mode = 3
+script = ExtResource("1_njuei")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1158068144]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_j0ehl")
+stretch_mode = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect" unique_id=280156754]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 110.0
+offset_right = 200.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RestartButton" type="Button" parent="TextureRect/VBoxContainer" unique_id=62673260]
+custom_minimum_size = Vector2(400, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Заново"
+
+[node name="QuitButton" type="Button" parent="TextureRect/VBoxContainer" unique_id=1540060571]
+custom_minimum_size = Vector2(400, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "В главное меню"
+
+[connection signal="pressed" from="TextureRect/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="TextureRect/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
