@@ -10,28 +10,28 @@
 [ext_resource type="PackedScene" uid="uid://c1qfrau265wgu" path="res://scenes/ui/save_slots_menu.tscn" id="8_5l34h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wv3h0"]
-size = Vector2(1507, 50)
+size = Vector2(1507, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gyrss"]
-size = Vector2(85, 66)
+size = Vector2(75, 66)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cmax4"]
-size = Vector2(61.01751, 78.7242)
+size = Vector2(61.01751, 76.66475)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_juqna"]
-size = Vector2(63, 35.25)
+size = Vector2(62.5, 24.9375)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhlua"]
-size = Vector2(56.77806, 200.89073)
+size = Vector2(46.007774, 200.89073)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6pqme"]
-size = Vector2(342, 100)
+size = Vector2(343, 92)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4e5sf"]
-size = Vector2(28.937752, 54.00727)
+size = Vector2(28.937752, 32.540604)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_25qq7"]
-size = Vector2(173.64319, 129.75023)
+size = Vector2(173.64319, 102.62519)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_wv3h0"]
 a = Vector2(-62, -63)
@@ -62,7 +62,7 @@ position = Vector2(326, -71)
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1485364087]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=676762541]
-position = Vector2(-34, -99)
+position = Vector2(-34, -108)
 shape = SubResource("RectangleShape2D_wv3h0")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=590091427]
@@ -71,7 +71,7 @@ rotation = 1.9338248
 shape = SubResource("RectangleShape2D_wv3h0")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls" unique_id=387040725]
-position = Vector2(-18, 333)
+position = Vector2(-15, 321)
 rotation = -6.2831855
 shape = SubResource("RectangleShape2D_wv3h0")
 
@@ -81,12 +81,12 @@ rotation = -5.1539574
 shape = SubResource("RectangleShape2D_wv3h0")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="Walls" unique_id=207043580]
-position = Vector2(16, -31.5)
+position = Vector2(16, -36.5)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_gyrss")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="Walls" unique_id=1638882041]
-position = Vector2(-134.43578, -36.22588)
+position = Vector2(-134.19016, -37.22588)
 scale = Vector2(1, 0.9999999)
 skew = 0.24085546
 shape = SubResource("RectangleShape2D_cmax4")
@@ -96,28 +96,28 @@ position = Vector2(-147, -74)
 shape = SubResource("RectangleShape2D_juqna")
 
 [node name="CollisionShape2D16" type="CollisionShape2D" parent="Walls" unique_id=817621651]
-position = Vector2(396, 225.25)
+position = Vector2(396, 227.9375)
 shape = SubResource("RectangleShape2D_juqna")
 
 [node name="CollisionShape2D27" type="CollisionShape2D" parent="Walls" unique_id=1226977479]
-position = Vector2(397, 264.375)
+position = Vector2(397, 261)
 shape = SubResource("RectangleShape2D_juqna")
 
 [node name="CollisionShape2D17" type="CollisionShape2D" parent="Walls" unique_id=487632198]
-position = Vector2(460, 225)
+position = Vector2(460.25, 227.46875)
 shape = SubResource("RectangleShape2D_juqna")
 
 [node name="CollisionShape2D18" type="CollisionShape2D" parent="Walls" unique_id=585904189]
-position = Vector2(523, 226)
+position = Vector2(524, 228)
 shape = SubResource("RectangleShape2D_juqna")
 
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="Walls" unique_id=500774354]
-position = Vector2(-500.3078, 176.8555)
+position = Vector2(-505.3008, 174.8382)
 rotation = 0.3839724
 shape = SubResource("RectangleShape2D_bhlua")
 
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="Walls" unique_id=183762705]
-position = Vector2(59, 257)
+position = Vector2(58.5, 261)
 shape = SubResource("RectangleShape2D_6pqme")
 
 [node name="CollisionShape2D10" type="CollisionShape2D" parent="Walls" unique_id=1676500956]
@@ -133,28 +133,28 @@ position = Vector2(417, -74)
 shape = SubResource("RectangleShape2D_4e5sf")
 
 [node name="CollisionShape2D22" type="CollisionShape2D" parent="Walls" unique_id=1984942440]
-position = Vector2(-424, 237)
+position = Vector2(-424, 238)
 shape = SubResource("RectangleShape2D_4e5sf")
 
 [node name="CollisionShape2D23" type="CollisionShape2D" parent="Walls" unique_id=735921355]
-position = Vector2(-383.06226, 236.00363)
+position = Vector2(-386, 239)
 shape = SubResource("RectangleShape2D_4e5sf")
 
 [node name="CollisionShape2D21" type="CollisionShape2D" parent="Walls" unique_id=715643613]
-position = Vector2(427.749, 14.000002)
+position = Vector2(432.19086, -8.438498)
 scale = Vector2(1, 0.99999994)
 skew = -0.32114077
 shape = SubResource("RectangleShape2D_4e5sf")
 
 [node name="CollisionShape2D12" type="CollisionShape2D" parent="Walls" unique_id=476833619]
-position = Vector2(-226.02248, 249.875)
-scale = Vector2(1, 0.99999964)
+position = Vector2(-227, 247.00002)
+scale = Vector2(1, 0.9999996)
 skew = 0.0017453432
 shape = SubResource("RectangleShape2D_25qq7")
 
 [node name="CollisionShape2D25" type="CollisionShape2D" parent="Walls" unique_id=1298747751]
-position = Vector2(-343.01004, -97.25)
-scale = Vector2(1, 0.99999976)
+position = Vector2(-342.99597, -105.3125)
+scale = Vector2(1, 0.9999997)
 skew = 0.0017453432
 shape = SubResource("RectangleShape2D_25qq7")
 

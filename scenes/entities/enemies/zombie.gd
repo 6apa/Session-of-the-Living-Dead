@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 70.0 
+@export var speed: float = 55.0 
 @export var attack_range: float = 40.0
 @export var damage: int = 10           
 @export var attack_cooldown: float = 1.5
@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 			
 			# Отражаем спрайт влево/вправо
 			if direction.x != 0:
-				animated_sprite.scale.x = sign(direction.x)
+				animated_sprite.flip_h = direction.x < 0 # ИСПРАВЛЕНО: используем flip_h вместо scale.x
 				
 			# Включаем анимацию ходьбы
 			if not animated_sprite.is_playing():
