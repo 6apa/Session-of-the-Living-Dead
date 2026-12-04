@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 			
 			# Отражаем спрайт влево/вправо
 			if direction.x != 0:
-				animated_sprite.scale.x = sign(direction.x)
+				animated_sprite.flip_h = direction.x < 0 # ИСПРАВЛЕНО: используем flip_h вместо scale.x
 				
 			# Включаем анимацию ходьбы
 			if not animated_sprite.is_playing():
