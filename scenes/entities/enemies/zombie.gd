@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 70.0 
+@export var speed: float = 55.0 
 @export var attack_range: float = 40.0
 @export var damage: int = 10           
 @export var attack_cooldown: float = 1.5
