@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/level_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scenes/world/room_architecture.gd" id="2_arch"]
+[ext_resource type="PackedScene" uid="uid://dee7hi2j3ud03" path="res://scenes/entities/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/zombie_brute.tscn" id="4_brute"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/zombie_spitter.tscn" id="5_spitter"]
+[ext_resource type="PackedScene" path="res://scenes/world/door.tscn" id="6_door"]
+[ext_resource type="PackedScene" path="res://scenes/world/destructible_prop.tscn" id="7_dprop"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc/survivor_npc.tscn" id="8_npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/lore_terminal.tscn" id="9_lore"]
+[ext_resource type="PackedScene" path="res://scenes/world/pickup.tscn" id="10_pickup"]
+[ext_resource type="Script" path="res://scenes/world/street_quest_object.gd" id="11_sqo"]
+[ext_resource type="PackedScene" uid="uid://caypvnhgyyanc" path="res://scenes/ui/phone_menu.tscn" id="12_phone"]
+[ext_resource type="Script" path="res://scenes/world/flicker_light.gd" id="13_flicker"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1500, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(120, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_panel"]
+size = Vector2(88, 62)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gen"]
+radius = 58.0
+
+[node name="BasementPowerRoom" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_ctrl")
+location_name = "Подвал (Электрощитовая)"
+music_track = "basement"
+nav_bounds = Rect2(-610, -110, 1220, 410)
+dust_preset = "basement"
+
+[node name="VoidBg" type="ColorRect" parent="."]
+z_index = -20
+offset_left = -1200.0
+offset_top = -700.0
+offset_right = 1200.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)
+
+[node name="DarknessModulate" type="CanvasModulate" parent="."]
+color = Color(0.45, 0.48, 0.56, 1)
+
+[node name="RoomArch" type="Node2D" parent="."]
+script = ExtResource("2_arch")
+room_style = "basement"
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -54)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 376)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-698.00, 95.00)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(698.00, 95.00)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Panel1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-430, -20)
+shape = SubResource("RectangleShape2D_panel")
+
+[node name="Panel2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-260, -20)
+shape = SubResource("RectangleShape2D_panel")
+
+[node name="Panel3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(220, -20)
+shape = SubResource("RectangleShape2D_panel")
+
+[node name="EmergencyGenerator" type="Area2D" parent="."]
+position = Vector2(460, 40)
+script = ExtResource("11_sqo")
+object_mode = "basement_generator"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EmergencyGenerator"]
+shape = SubResource("CircleShape2D_gen")
+
+[node name="ShotgunPickup" parent="." instance=ExtResource("10_pickup")]
+position = Vector2(-480, 180)
+pickup_type = 8
+weapon_id = "shotgun"
+
+[node name="ShotgunAmmoPickup" parent="." instance=ExtResource("10_pickup")]
+position = Vector2(-430, 180)
+pickup_type = 6
+amount = 4
+
+[node name="BasementFlarePickup" parent="." instance=ExtResource("10_pickup")]
+position = Vector2(-380, 180)
+pickup_type = 9
+amount = 1
+
+[node name="BasementAntidote" parent="." instance=ExtResource("10_pickup")]
+position = Vector2(-260, 48)
+pickup_type = 7
+amount = 1
+
+[node name="Crate1" parent="." instance=ExtResource("7_dprop")]
+position = Vector2(-140, 215)
+loot_id = "basement_crate_1"
+drop_type = "ammo_shotgun"
+drop_amount = 3
+
+[node name="Crate2" parent="." instance=ExtResource("7_dprop")]
+position = Vector2(220, 215)
+loot_id = "basement_crate_2"
+drop_type = "antidote"
+drop_amount = 1
+
+[node name="VirusReportLore" parent="." instance=ExtResource("9_lore")]
+position = Vector2(-340, 56)
+lore_id = "basement_virus_notes"
+title_text = "Доклад по штамму «Сессия-09»"
+body_text = "Секретный отчёт кафедры биохимии: «Возбудитель передаётся через укусы и кислотную слюну мутировавших особей. При заражении немедленно введите антидот [T]. Резервный генератор в этом отсеке питает уличный эвакуационный маяк!»"
+xp_reward = 25
+prompt_text = "[E] Прочесть доклад о вирусе"
+
+[node name="SokolovNPC" parent="." instance=ExtResource("8_npc")]
+position = Vector2(-450, 62)
+preset_id = "sokolov"
+
+[node name="DoorToCorridor" parent="." instance=ExtResource("6_door")]
+position = Vector2(0, 294)
+target_scene = "res://scenes/levels/corridor.tscn"
+target_spawn_tag = "SpawnFromBasement"
+door_label = "Подняться в Коридор"
+
+[node name="SpawnFromCorridor" type="Marker2D" parent="."]
+position = Vector2(0, 226)
+
+[node name="DoorToStreet" parent="." instance=ExtResource("6_door")]
+position = Vector2(616, 155)
+target_scene = "res://scenes/levels/street.tscn"
+target_spawn_tag = "SpawnFromBasement"
+door_label = "Служебный выход на Улицу"
+
+[node name="SpawnFromStreet" type="Marker2D" parent="."]
+position = Vector2(540, 155)
+
+[node name="EmergencyLamp1" type="Node2D" parent="."]
+position = Vector2(-420, -140)
+script = ExtResource("13_flicker")
+base_alpha = 0.25
+flicker_chance = 0.16
+light_color = Color(1.0, 0.26, 0.22, 1)
+light_energy = 0.85
+
+[node name="EmergencyLamp2" type="Node2D" parent="."]
+position = Vector2(0, -140)
+script = ExtResource("13_flicker")
+base_alpha = 0.22
+flicker_chance = 0.14
+light_color = Color(1.0, 0.68, 0.28, 1)
+light_energy = 0.78
+
+[node name="EmergencyLamp3" type="Node2D" parent="."]
+position = Vector2(460, -140)
+script = ExtResource("13_flicker")
+base_alpha = 0.26
+flicker_chance = 0.18
+light_color = Color(1.0, 0.30, 0.22, 1)
+light_energy = 0.85
+
+[node name="ZombieBrute" parent="." instance=ExtResource("4_brute")]
+position = Vector2(120, 65)
+
+[node name="ZombieSpitter" parent="." instance=ExtResource("5_spitter")]
+position = Vector2(310, 140)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(0, 226)
+
+[node name="PhoneMenu" parent="." instance=ExtResource("12_phone")]

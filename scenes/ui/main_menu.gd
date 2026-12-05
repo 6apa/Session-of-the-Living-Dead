@@ -5,6 +5,8 @@ extends Control
 @export var repo_owner: String = "6apa"
 @export var repo_name: String = "Session-of-the-Living-Dead"
 
+const FALLBACK_START_SCENE := "res://scenes/levels/dormitory.tscn"
+
 const AUTHOR_LABELS := {
 	"S1dorok": "Vladimir Sidorov (S1dorok)",
 	"6apa": "Бара (6apa)"
@@ -39,6 +41,16 @@ func _ready() -> void:
 	credits_panel.visible = false
 	menu_buttons_box.visible = true
 
+	var hud: Node = get_node_or_null("/root/PlayerHud")
+	if hud:
+		hud.hide()
+		if hud.has_method("hide_boss_bar"):
+			hud.hide_boss_bar()
+
+	var audio: Node = get_node_or_null("/root/AudioManager")
+	if audio and audio.has_method("play_music"):
+		audio.play_music("calm", 0.6)
+
 	if credits_label:
 		credits_label.bbcode_enabled = true
 
@@ -48,7 +60,7 @@ func _ready() -> void:
 	continue_btn.pressed.connect(_on_continue_pressed)
 	new_game_btn.pressed.connect(_on_new_game_pressed)
 	load_btn.pressed.connect(_on_load_pressed)
-	settings_btn.pressed.connect(_on_placeholder_pressed.bind("Настройки"))
+	settings_btn.pressed.connect(_on_settings_pressed)
 	credits_btn.pressed.connect(_on_credits_pressed)
 	quit_btn.pressed.connect(_on_quit_pressed)
 
@@ -116,23 +128,30 @@ func _on_new_game_pressed() -> void:
 	if _is_starting_game:
 		return
 
-	if not game_scene:
-		push_warning("Не указана сцена game_scene в инспекторе MainMenu!")
-		return
-
 	_is_starting_game = true
 	new_game_btn.disabled = true
+
+	var gs: Node = get_node_or_null("/root/GameState")
+	if gs and gs.has_method("reset_new_game"):
+		gs.reset_new_game()
 
 	if start_sound and start_sound.stream:
 		_play_detached_sound(start_sound)
 
 	await get_tree().create_timer(0.5, true, false, true).timeout
-	get_tree().change_scene_to_packed(game_scene)
+	if game_scene:
+		get_tree().change_scene_to_packed(game_scene)
+	elif ResourceLoader.exists(FALLBACK_START_SCENE):
+		get_tree().change_scene_to_file(FALLBACK_START_SCENE)
+	else:
+		_is_starting_game = false
+		new_game_btn.disabled = false
+		push_warning("Не указана сцена game_scene в инспекторе MainMenu!")
 
 func _play_detached_sound(player: AudioStreamPlayer2D) -> void:
 	var detached := AudioStreamPlayer2D.new()
 	detached.stream = player.stream
-	detached.bus = player.bus
+	detached.bus = "SFX" if AudioServer.get_bus_index("SFX") != -1 else player.bus
 	detached.volume_db = player.volume_db
 	detached.pitch_scale = player.pitch_scale
 	detached.global_position = player.global_position
@@ -141,8 +160,10 @@ func _play_detached_sound(player: AudioStreamPlayer2D) -> void:
 	detached.play()
 	detached.finished.connect(detached.queue_free)
 
-func _on_placeholder_pressed(section_name: String) -> void:
-	print("Открыт раздел: ", section_name)
+func _on_settings_pressed() -> void:
+	var settings: Node = get_node_or_null("/root/SettingsMenu")
+	if settings and settings.has_method("open_settings"):
+		settings.open_settings()
 
 func _on_credits_pressed() -> void:
 	menu_buttons_box.visible = false

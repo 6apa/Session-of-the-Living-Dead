@@ -12,8 +12,11 @@ var _prompt_label: Label
 var _hovered: bool = false
 var _player_in_range: bool = false
 var _pulse_t: float = 0.0
+var _redraw_accum: float = 0.0
 
 func _ready() -> void:
+	collision_layer = 128
+	collision_mask = 2
 	input_pickable = true
 	_ensure_prompt_label()
 	_refresh_prompt()
@@ -59,9 +62,13 @@ func _process(delta: float) -> void:
 	var active: bool = _hovered or _player_in_range
 	if active:
 		_pulse_t += delta * pulse_speed
-		queue_redraw()
+		_redraw_accum += delta
+		if _redraw_accum >= 0.06:
+			_redraw_accum = 0.0
+			queue_redraw()
 	elif _pulse_t != 0.0:
 		_pulse_t = 0.0
+		_redraw_accum = 0.0
 		queue_redraw()
 
 func _draw() -> void:
@@ -115,7 +122,7 @@ func _is_player_close() -> bool:
 	if not player:
 		return false
 	var target_pos: Vector2 = col_shape.global_position if col_shape else global_position
-	return target_pos.distance_to(player.global_position) <= max_distance
+	return target_pos.distance_squared_to(player.global_position) <= max_distance * max_distance
 
 func _can_save() -> bool:
 	if get_tree().paused:

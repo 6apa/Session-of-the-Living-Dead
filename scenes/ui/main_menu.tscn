@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dcvwbgf4nlwk5" path="res://scenes/ui/main_menu.gd" id="1_fe2o3"]
 [ext_resource type="Texture2D" uid="uid://c5kftgqp2v260" path="res://assets/ui/MainMenu.jpg" id="1_sl1te"]
-[ext_resource type="PackedScene" uid="uid://2nvdiavvmy75" path="res://scenes/levels/medical_room.tscn" id="2_m1kxf"]
+[ext_resource type="PackedScene" path="res://scenes/levels/dormitory.tscn" id="2_m1kxf"]
 [ext_resource type="AudioStream" uid="uid://cttr82tg8wkuf" path="res://assets/audio/zombie_start_scream.mp3" id="4_m1kxf"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q85j6"]

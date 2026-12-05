@@ -1,0 +1,263 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/level_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scenes/world/room_architecture.gd" id="2_arch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/barricade.png" id="3_barricade"]
+[ext_resource type="PackedScene" uid="uid://dee7hi2j3ud03" path="res://scenes/entities/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" uid="uid://lotchvd5xus7" path="res://scenes/entities/enemies/zombie.tscn" id="5_zombie"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/zombie_runner.tscn" id="6_runner"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/zombie_brute.tscn" id="7_brute"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/zombie_spitter.tscn" id="8_spitter"]
+[ext_resource type="PackedScene" path="res://scenes/world/door.tscn" id="9_door"]
+[ext_resource type="PackedScene" path="res://scenes/world/destructible_prop.tscn" id="10_dprop"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc/survivor_npc.tscn" id="11_npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/pickup.tscn" id="12_pickup"]
+[ext_resource type="Script" path="res://scenes/world/street_quest_object.gd" id="13_sqo"]
+[ext_resource type="PackedScene" uid="uid://caypvnhgyyanc" path="res://scenes/ui/phone_menu.tscn" id="14_phone"]
+[ext_resource type="Script" path="res://scenes/world/flicker_light.gd" id="15_flicker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/evac_bus.png" id="16_bus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_glow.png" id="17_glow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(2780, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(120, 780)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bus"]
+size = Vector2(250, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_car"]
+size = Vector2(116, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_barricade"]
+size = Vector2(60, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_radio"]
+radius = 60.0
+
+[node name="Street" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_ctrl")
+location_name = "Улица (Двор университета)"
+music_track = "street"
+nav_bounds = Rect2(-1080, -140, 2160, 480)
+dust_preset = "street"
+
+[node name="VoidBg" type="ColorRect" parent="."]
+z_index = -20
+offset_left = -1600.0
+offset_top = -800.0
+offset_right = 1600.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.05, 1)
+
+[node name="DarknessModulate" type="CanvasModulate" parent="."]
+color = Color(0.56, 0.62, 0.74, 1)
+
+[node name="RoomArch" type="Node2D" parent="."]
+script = ExtResource("2_arch")
+room_style = "street"
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -178)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 406)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftBlockWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-1276.00, 65.00)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightBlockWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1276.00, 65.00)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="EvacBusCollider" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-395, 16)
+shape = SubResource("RectangleShape2D_bus")
+
+[node name="WestCarTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-1155, 65)
+shape = SubResource("RectangleShape2D_car")
+
+[node name="WestCarBot" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-1140, 225)
+shape = SubResource("RectangleShape2D_car")
+
+[node name="EastCarTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1155, 72)
+shape = SubResource("RectangleShape2D_car")
+
+[node name="EastCarBot" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1140, 232)
+shape = SubResource("RectangleShape2D_car")
+
+[node name="EvacBus" type="Node2D" parent="."]
+position = Vector2(-395, 16)
+
+[node name="BusSprite" type="Sprite2D" parent="EvacBus"]
+position = Vector2(0, -14)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("16_bus")
+
+[node name="BusHeadlightL" type="PointLight2D" parent="EvacBus"]
+position = Vector2(138, -2)
+enabled = false
+color = Color(1, 0.88, 0.55, 1)
+energy = 1.4
+texture = ExtResource("17_glow")
+texture_scale = 2.4
+
+[node name="BusHeadlightR" type="PointLight2D" parent="EvacBus"]
+position = Vector2(138, 16)
+enabled = false
+color = Color(1, 0.88, 0.55, 1)
+energy = 1.4
+texture = ExtResource("17_glow")
+texture_scale = 2.4
+
+[node name="Barricade1" type="StaticBody2D" parent="."]
+position = Vector2(-780, 145)
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Barricade1"]
+position = Vector2(0, -10)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("3_barricade")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barricade1"]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_barricade")
+
+[node name="Barricade2" type="StaticBody2D" parent="."]
+position = Vector2(560, 155)
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Barricade2"]
+position = Vector2(0, -10)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("3_barricade")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barricade2"]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_barricade")
+
+[node name="StreetEvacRadio" type="Area2D" parent="."]
+position = Vector2(-225, 38)
+script = ExtResource("13_sqo")
+object_mode = "street_radio"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StreetEvacRadio"]
+shape = SubResource("CircleShape2D_radio")
+
+[node name="EvacBusKey" parent="." instance=ExtResource("12_pickup")]
+position = Vector2(1010, 150)
+pickup_type = 4
+quest_item_id = "evac_bus_key"
+
+[node name="StreetFlarePickup" parent="." instance=ExtResource("12_pickup")]
+position = Vector2(-60, 20)
+pickup_type = 9
+amount = 1
+
+[node name="StreetCrate1" parent="." instance=ExtResource("10_dprop")]
+position = Vector2(-620, 260)
+loot_id = "street_crate_1"
+drop_type = "ammo_shotgun"
+drop_amount = 3
+
+[node name="StreetCrate2" parent="." instance=ExtResource("10_dprop")]
+position = Vector2(360, 270)
+loot_id = "street_crate_2"
+drop_type = "ammo_pistol"
+drop_amount = 6
+
+[node name="StreetCrate3" parent="." instance=ExtResource("10_dprop")]
+position = Vector2(880, 260)
+loot_id = "street_crate_3"
+drop_type = "antidote"
+drop_amount = 1
+
+[node name="SergeyNPC" parent="." instance=ExtResource("11_npc")]
+position = Vector2(-155, -72)
+preset_id = "sergey"
+
+[node name="DoorToCorridor" parent="." instance=ExtResource("9_door")]
+position = Vector2(0, -116)
+target_scene = "res://scenes/levels/corridor.tscn"
+target_spawn_tag = "SpawnFromStreet"
+door_label = "Войти в Корпус (Коридор)"
+
+[node name="SpawnFromCorridor" type="Marker2D" parent="."]
+position = Vector2(0, -82)
+
+[node name="DoorToBasement" parent="." instance=ExtResource("9_door")]
+position = Vector2(-780, -116)
+target_scene = "res://scenes/levels/basement_power_room.tscn"
+target_spawn_tag = "SpawnFromStreet"
+door_label = "Спуститься в Подвал"
+
+[node name="SpawnFromBasement" type="Marker2D" parent="."]
+position = Vector2(-780, -82)
+
+[node name="StreetLamp1" type="Node2D" parent="."]
+position = Vector2(-780, -170)
+script = ExtResource("15_flicker")
+base_alpha = 0.28
+flicker_chance = 0.08
+light_color = Color(0.85, 0.92, 1.0, 1)
+light_energy = 0.95
+light_radius_scale = 3.2
+
+[node name="StreetLamp2" type="Node2D" parent="."]
+position = Vector2(-220, -170)
+script = ExtResource("15_flicker")
+base_alpha = 0.30
+flicker_chance = 0.06
+light_color = Color(1.0, 0.90, 0.68, 1)
+light_energy = 1.05
+light_radius_scale = 3.5
+
+[node name="StreetLamp3" type="Node2D" parent="."]
+position = Vector2(460, -170)
+script = ExtResource("15_flicker")
+base_alpha = 0.26
+flicker_chance = 0.14
+light_color = Color(1.0, 0.85, 0.62, 1)
+light_energy = 0.9
+light_radius_scale = 3.2
+
+[node name="StreetLamp4" type="Node2D" parent="."]
+position = Vector2(980, -170)
+script = ExtResource("15_flicker")
+base_alpha = 0.28
+flicker_chance = 0.10
+light_color = Color(0.85, 0.92, 1.0, 1)
+light_energy = 0.95
+light_radius_scale = 3.2
+
+[node name="Zombie1" parent="." instance=ExtResource("5_zombie")]
+position = Vector2(-560, 195)
+
+[node name="ZombieRunner1" parent="." instance=ExtResource("6_runner")]
+position = Vector2(220, 120)
+
+[node name="ZombieSpitter1" parent="." instance=ExtResource("8_spitter")]
+position = Vector2(680, 95)
+
+[node name="ZombieBrute1" parent="." instance=ExtResource("7_brute")]
+position = Vector2(880, 150)
+
+[node name="ZombieRunner2" parent="." instance=ExtResource("6_runner")]
+position = Vector2(960, 225)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(0, -82)
+
+[node name="PhoneMenu" parent="." instance=ExtResource("14_phone")]

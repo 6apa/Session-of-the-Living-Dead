@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://byettbmn7yy1v"]
 
-[ext_resource type="Texture2D" uid="uid://dovpso5xfonsk" path="res://assets/ui/death_bg.jpg" id="1_j0ehl"]
+[ext_resource type="Texture2D" path="res://assets/ui/death_bg.png" id="1_j0ehl"]
 [ext_resource type="Script" uid="uid://cyqtc15moocjj" path="res://scenes/ui/death_screen.gd" id="1_njuei"]
 
 [node name="DeathScreen" type="CanvasLayer" unique_id=2010472305]

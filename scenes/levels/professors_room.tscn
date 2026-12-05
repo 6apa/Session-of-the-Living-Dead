@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/level_controller.gd" id="1_ctrl"]
+[ext_resource type="Texture2D" path="res://assets/locations/professors_room_bg.png" id="2_bg"]
+[ext_resource type="PackedScene" uid="uid://dee7hi2j3ud03" path="res://scenes/entities/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/boss_zombie.tscn" id="4_boss"]
+[ext_resource type="PackedScene" path="res://scenes/world/door.tscn" id="5_door"]
+[ext_resource type="PackedScene" uid="uid://caypvnhgyyanc" path="res://scenes/ui/phone_menu.tscn" id="6_phone"]
+[ext_resource type="Script" path="res://scenes/world/flicker_light.gd" id="7_flicker"]
+[ext_resource type="PackedScene" path="res://scenes/world/lore_terminal.tscn" id="8_lore"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1312, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(120, 580)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_desk_top"]
+size = Vector2(165, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_books_small"]
+size = Vector2(44, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_desk_bot"]
+size = Vector2(145, 118)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_armchair"]
+size = Vector2(68, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(760, 360)
+
+[node name="ProfessorsRoom" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_ctrl")
+location_name = "Профессорская (Арена)"
+music_track = "tense"
+is_boss_arena = true
+
+[node name="VoidBg" type="ColorRect" parent="."]
+z_index = -20
+offset_left = -1200.0
+offset_top = -800.0
+offset_right = 1200.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.04, 1)
+
+[node name="RoomBg" type="Sprite2D" parent="."]
+z_index = -10
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_bg")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -118)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 357)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-551.39, 105.15)
+rotation = 0.373
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(537.39, 105.15)
+rotation = -0.373
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="DeskTopCollider" type="CollisionShape2D" parent="Walls"]
+position = Vector2(345, -18)
+shape = SubResource("RectangleShape2D_desk_top")
+
+[node name="BookStackLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(242, -32)
+shape = SubResource("RectangleShape2D_books_small")
+
+[node name="BookStackRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(448, 35)
+shape = SubResource("RectangleShape2D_books_small")
+
+[node name="DeskBotCollider" type="CollisionShape2D" parent="Walls"]
+position = Vector2(388, 175)
+shape = SubResource("RectangleShape2D_desk_bot")
+
+[node name="ArmchairCollider" type="CollisionShape2D" parent="Walls"]
+position = Vector2(495, 175)
+shape = SubResource("RectangleShape2D_armchair")
+
+[node name="BookStackBot" type="CollisionShape2D" parent="Walls"]
+position = Vector2(342, 265)
+shape = SubResource("RectangleShape2D_books_small")
+
+[node name="BossTrigger" type="Area2D" parent="."]
+position = Vector2(60, 105)
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossTrigger"]
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="DeanDiaryLore" parent="." instance=ExtResource("8_lore")]
+position = Vector2(-355, -10)
+lore_id = "prof_dean_diary"
+title_text = "Дневник декана"
+body_text = "«День 4-й бессонной сессии. Никто не сдал матан. Если кто-то прорвётся через коридор — пусть готовится к устной пересдаче без права на ошибку...»"
+xp_reward = 20
+prompt_text = "[E] Прочитать дневник"
+
+[node name="GreenLampGlow" type="Node2D" parent="."]
+position = Vector2(305, -72)
+script = ExtResource("7_flicker")
+base_alpha = 0.24
+flicker_chance = 0.06
+light_scale = 0.85
+
+[node name="DoorToCorridor" parent="." instance=ExtResource("5_door")]
+position = Vector2(-446, 124)
+target_scene = "res://scenes/levels/corridor.tscn"
+target_spawn_tag = "SpawnFromProf"
+door_label = "В Коридор"
+
+[node name="SpawnFromCorridor" type="Marker2D" parent="."]
+position = Vector2(-395, 124)
+
+[node name="BossZombie" parent="." instance=ExtResource("4_boss")]
+position = Vector2(150, 95)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(-395, 124)
+
+[node name="PhoneMenu" parent="." instance=ExtResource("6_phone")]
