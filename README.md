@@ -9,9 +9,9 @@
 ## Команда👩🏻‍💻
 
 <!-- CONTRIBUTORS_STATS:START -->
-- Бара (`6apa`) — **48.6%** (17 коммитов)
-- Vladimir Sidorov (`S1dorok`) — **37.1%** (13 коммитов)
-- `github-actions[bot]` — **14.3%** (5 коммитов)
+- Бара (`6apa`) — **45.0%** (18 коммитов)
+- Vladimir Sidorov (`S1dorok`) — **40.0%** (16 коммитов)
+- `github-actions[bot]` — **15.0%** (6 коммитов)
 <!-- CONTRIBUTORS_STATS:END -->
 
 ![Демонстрация MVP](docs/mvp-demo.gif)
