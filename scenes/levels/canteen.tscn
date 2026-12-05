@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/level_controller.gd" id="1_ctrl"]
+[ext_resource type="Texture2D" path="res://assets/locations/canteen_bg.png" id="2_bg"]
+[ext_resource type="PackedScene" uid="uid://dee7hi2j3ud03" path="res://scenes/entities/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc/canteen_vendor.tscn" id="4_vendor"]
+[ext_resource type="PackedScene" uid="uid://lotchvd5xus7" path="res://scenes/entities/enemies/zombie.tscn" id="5_zombie"]
+[ext_resource type="PackedScene" path="res://scenes/world/door.tscn" id="6_door"]
+[ext_resource type="PackedScene" uid="uid://caypvnhgyyanc" path="res://scenes/ui/phone_menu.tscn" id="7_phone"]
+[ext_resource type="Script" path="res://scenes/world/window_light.gd" id="8_winlight"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1312, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(120, 580)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_counter"]
+size = Vector2(890, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
+size = Vector2(204, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bench"]
+size = Vector2(188, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rail"]
+size = Vector2(18, 72)
+
+[node name="Canteen" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_ctrl")
+location_name = "Столовая"
+music_track = "tense"
+
+[node name="VoidBg" type="ColorRect" parent="."]
+z_index = -20
+offset_left = -1200.0
+offset_top = -800.0
+offset_right = 1200.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.04, 1)
+
+[node name="RoomBg" type="Sprite2D" parent="."]
+z_index = -10
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_bg")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -158)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 357)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-537.39, 105.15)
+rotation = 0.373
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(537.39, 105.15)
+rotation = -0.373
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="CounterCollider" type="CollisionShape2D" parent="Walls"]
+position = Vector2(40, -6)
+shape = SubResource("RectangleShape2D_counter")
+
+[node name="TableLeftCollider" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-420, 165)
+shape = SubResource("RectangleShape2D_table")
+
+[node name="BenchLeftCollider" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-430, 255)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="TableRightCollider" type="CollisionShape2D" parent="Walls"]
+position = Vector2(420, 165)
+shape = SubResource("RectangleShape2D_table")
+
+[node name="BenchRightCollider" type="CollisionShape2D" parent="Walls"]
+position = Vector2(430, 255)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="ExitRailLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-86, 280)
+shape = SubResource("RectangleShape2D_rail")
+
+[node name="ExitRailRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(86, 280)
+shape = SubResource("RectangleShape2D_rail")
+
+[node name="CanteenVendor" parent="." instance=ExtResource("4_vendor")]
+position = Vector2(55, -68)
+
+[node name="Zombie1" parent="." instance=ExtResource("5_zombie")]
+position = Vector2(-210, 120)
+
+[node name="Zombie2" parent="." instance=ExtResource("5_zombie")]
+position = Vector2(215, 115)
+
+[node name="DoorToCorridor" parent="." instance=ExtResource("6_door")]
+position = Vector2(0, 276)
+target_scene = "res://scenes/levels/corridor.tscn"
+target_spawn_tag = "SpawnFromCanteen"
+door_label = "Вернуться в Коридор"
+
+[node name="SpawnFromCorridor" type="Marker2D" parent="."]
+position = Vector2(0, 195)
+
+[node name="WindowLight" type="Node2D" parent="."]
+position = Vector2(300, -182)
+script = ExtResource("8_winlight")
+beam_width_top = 86.0
+beam_width_bottom = 170.0
+beam_length = 180.0
+slant_x = -18.0
+intensity = 0.18
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(0, 195)
+
+[node name="PhoneMenu" parent="." instance=ExtResource("7_phone")]

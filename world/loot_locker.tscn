@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/loot_locker.gd" id="1_locker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/locker.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_locker_body"]
+size = Vector2(46, 36)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_locker_interact"]
+radius = 46.0
+
+[node name="LootLocker" type="StaticBody2D"]
+y_sort_enabled = true
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_locker")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+position = Vector2(0, 32)
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-26, 0, -20, -6, 20, -6, 26, 0, 20, 7, -20, 7)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -10)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 14)
+shape = SubResource("RectangleShape2D_locker_body")
+
+[node name="InteractArea" type="Area2D" parent="."]
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+shape = SubResource("CircleShape2D_locker_interact")
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+z_index = 25
+offset_left = -140.0
+offset_top = -66.0
+offset_right = 140.0
+offset_bottom = -40.0
+theme_override_colors/font_color = Color(1, 0.94, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "Нажмите E — Обыскать шкафчик"
+horizontal_alignment = 1

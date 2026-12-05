@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/level_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scenes/world/room_architecture.gd" id="2_arch"]
+[ext_resource type="PackedScene" uid="uid://dee7hi2j3ud03" path="res://scenes/entities/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://lotchvd5xus7" path="res://scenes/entities/enemies/zombie.tscn" id="4_zombie"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/zombie_runner.tscn" id="5_runner"]
+[ext_resource type="PackedScene" path="res://scenes/world/door.tscn" id="6_door"]
+[ext_resource type="PackedScene" path="res://scenes/world/loot_locker.tscn" id="7_locker"]
+[ext_resource type="PackedScene" path="res://scenes/world/destructible_prop.tscn" id="8_dprop"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc/survivor_npc.tscn" id="9_npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/pickup.tscn" id="10_pickup"]
+[ext_resource type="PackedScene" uid="uid://caypvnhgyyanc" path="res://scenes/ui/phone_menu.tscn" id="11_phone"]
+[ext_resource type="Script" path="res://scenes/world/flicker_light.gd" id="12_flicker"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1200, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(120, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_desk"]
+size = Vector2(136, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_teacher"]
+size = Vector2(148, 48)
+
+[node name="LectureRoom204" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_ctrl")
+location_name = "Аудитория №204"
+music_track = "tense"
+nav_bounds = Rect2(-460, -90, 920, 380)
+
+[node name="VoidBg" type="ColorRect" parent="."]
+z_index = -20
+offset_left = -1000.0
+offset_top = -600.0
+offset_right = 1000.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.04, 1)
+
+[node name="RoomArch" type="Node2D" parent="."]
+script = ExtResource("2_arch")
+room_style = "classroom_study"
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -84)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 356)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-538.00, 95.00)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(538.00, 95.00)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="TeacherDesk" type="CollisionShape2D" parent="Walls"]
+position = Vector2(270, 8)
+shape = SubResource("RectangleShape2D_teacher")
+
+[node name="Desk1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-230, 82)
+shape = SubResource("RectangleShape2D_desk")
+
+[node name="Desk2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(230, 82)
+shape = SubResource("RectangleShape2D_desk")
+
+[node name="Desk3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-230, 175)
+shape = SubResource("RectangleShape2D_desk")
+
+[node name="Desk4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(230, 175)
+shape = SubResource("RectangleShape2D_desk")
+
+[node name="Locker204" parent="." instance=ExtResource("7_locker")]
+position = Vector2(-360, -14)
+loot_id = "aud204_locker_1"
+reward_currency = 40
+reward_medkits = 1
+reward_bandages = 0
+
+[node name="Crate1" parent="." instance=ExtResource("8_dprop")]
+position = Vector2(-390, 90)
+loot_id = "aud204_crate_1"
+drop_type = "ammo_pistol"
+drop_amount = 5
+
+[node name="Crate2" parent="." instance=ExtResource("8_dprop")]
+position = Vector2(390, 225)
+loot_id = "aud204_crate_2"
+drop_type = "bandage"
+drop_amount = 1
+
+[node name="AmmoShotgunPickup" parent="." instance=ExtResource("10_pickup")]
+position = Vector2(180, 8)
+pickup_type = 6
+amount = 3
+
+[node name="MaksimNPC" parent="." instance=ExtResource("9_npc")]
+position = Vector2(-125, 18)
+preset_id = "maksim"
+
+[node name="DoorToCorridor" parent="." instance=ExtResource("6_door")]
+position = Vector2(0, 276)
+target_scene = "res://scenes/levels/corridor.tscn"
+target_spawn_tag = "SpawnFromAud204"
+door_label = "Вернуться в Коридор"
+
+[node name="SpawnFromCorridor" type="Marker2D" parent="."]
+position = Vector2(0, 215)
+
+[node name="FlickerLamp" type="Node2D" parent="."]
+position = Vector2(0, -145)
+script = ExtResource("12_flicker")
+base_alpha = 0.24
+
+[node name="Zombie1" parent="." instance=ExtResource("5_runner")]
+position = Vector2(60, 85)
+
+[node name="Zombie2" parent="." instance=ExtResource("4_zombie")]
+position = Vector2(110, 32)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(0, 215)
+
+[node name="PhoneMenu" parent="." instance=ExtResource("11_phone")]

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/npc/canteen_vendor.gd" id="1_vendor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/canteen_vendor.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
+size = Vector2(260, 110)
+
+[node name="CanteenVendor" type="CharacterBody2D"]
+z_index = -1
+y_sort_enabled = true
+script = ExtResource("1_vendor")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("2_tex")
+
+[node name="InteractArea" type="Area2D" parent="."]
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+position = Vector2(0, 122)
+shape = SubResource("RectangleShape2D_interact")

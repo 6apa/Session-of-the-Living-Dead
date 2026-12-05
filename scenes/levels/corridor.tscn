@@ -1,0 +1,394 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/level_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scenes/world/corridor_visuals.gd" id="2_vis"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/barricade.png" id="3_barricade"]
+[ext_resource type="PackedScene" uid="uid://dee7hi2j3ud03" path="res://scenes/entities/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" uid="uid://lotchvd5xus7" path="res://scenes/entities/enemies/zombie.tscn" id="5_zombie"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/zombie_runner.tscn" id="6_runner"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/zombie_brute.tscn" id="7_brute"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/zombie_spitter.tscn" id="8_spitter"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc/corridor_quest_npc.tscn" id="9_qnpc"]
+[ext_resource type="PackedScene" path="res://scenes/world/door.tscn" id="10_door"]
+[ext_resource type="PackedScene" path="res://scenes/world/loot_locker.tscn" id="11_locker"]
+[ext_resource type="PackedScene" uid="uid://caypvnhgyyanc" path="res://scenes/ui/phone_menu.tscn" id="12_phone"]
+[ext_resource type="Script" path="res://scenes/world/flicker_light.gd" id="13_flicker"]
+[ext_resource type="PackedScene" path="res://scenes/world/vending_machine.tscn" id="14_vending"]
+[ext_resource type="PackedScene" path="res://scenes/world/loot_crate.tscn" id="15_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/lore_terminal.tscn" id="16_lore"]
+[ext_resource type="PackedScene" path="res://scenes/world/destructible_prop.tscn" id="17_dprop"]
+[ext_resource type="PackedScene" path="res://scenes/world/pickup.tscn" id="18_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(2340, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(120, 460)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_barricade"]
+size = Vector2(56, 22)
+
+[node name="Corridor" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_ctrl")
+location_name = "Длинный Коридор"
+music_track = "tense"
+nav_bounds = Rect2(-1040, -28, 2080, 234)
+dust_preset = "indoor"
+
+[node name="VoidBg" type="ColorRect" parent="."]
+z_index = -20
+offset_left = -1800.0
+offset_top = -700.0
+offset_right = 1800.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.04, 1)
+
+[node name="CorridorVisuals" type="Node2D" parent="."]
+script = ExtResource("2_vis")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -98)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 278)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-1128.00, 90.00)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1128.00, 90.00)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Barricade1" type="StaticBody2D" parent="."]
+position = Vector2(-700, 118)
+y_sort_enabled = true
+
+[node name="Shadow" type="Polygon2D" parent="Barricade1"]
+position = Vector2(0, 20)
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-34, 0, -26, -6, 26, -6, 34, 0, 26, 6, -26, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="Barricade1"]
+position = Vector2(0, -8)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_barricade")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barricade1"]
+position = Vector2(0, 15)
+shape = SubResource("RectangleShape2D_barricade")
+
+[node name="Barricade2" type="StaticBody2D" parent="."]
+position = Vector2(-340, 74)
+y_sort_enabled = true
+
+[node name="Shadow" type="Polygon2D" parent="Barricade2"]
+position = Vector2(0, 20)
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-34, 0, -26, -6, 26, -6, 34, 0, 26, 6, -26, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="Barricade2"]
+position = Vector2(0, -8)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_barricade")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barricade2"]
+position = Vector2(0, 15)
+shape = SubResource("RectangleShape2D_barricade")
+
+[node name="Barricade3" type="StaticBody2D" parent="."]
+position = Vector2(40, 118)
+y_sort_enabled = true
+
+[node name="Shadow" type="Polygon2D" parent="Barricade3"]
+position = Vector2(0, 20)
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-34, 0, -26, -6, 26, -6, 34, 0, 26, 6, -26, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="Barricade3"]
+position = Vector2(0, -8)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_barricade")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barricade3"]
+position = Vector2(0, 15)
+shape = SubResource("RectangleShape2D_barricade")
+
+[node name="Barricade4" type="StaticBody2D" parent="."]
+position = Vector2(430, 76)
+y_sort_enabled = true
+
+[node name="Shadow" type="Polygon2D" parent="Barricade4"]
+position = Vector2(0, 20)
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-34, 0, -26, -6, 26, -6, 34, 0, 26, 6, -26, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="Barricade4"]
+position = Vector2(0, -8)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_barricade")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barricade4"]
+position = Vector2(0, 15)
+shape = SubResource("RectangleShape2D_barricade")
+
+[node name="Barricade5" type="StaticBody2D" parent="."]
+position = Vector2(790, 118)
+y_sort_enabled = true
+
+[node name="Shadow" type="Polygon2D" parent="Barricade5"]
+position = Vector2(0, 20)
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-34, 0, -26, -6, 26, -6, 34, 0, 26, 6, -26, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="Barricade5"]
+position = Vector2(0, -8)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_barricade")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barricade5"]
+position = Vector2(0, 15)
+shape = SubResource("RectangleShape2D_barricade")
+
+[node name="Locker1" parent="." instance=ExtResource("11_locker")]
+position = Vector2(470, -14)
+loot_id = "corridor_locker_1"
+reward_currency = 40
+reward_medkits = 1
+reward_bandages = 0
+
+[node name="Locker2" parent="." instance=ExtResource("11_locker")]
+position = Vector2(-410, -14)
+loot_id = "corridor_locker_2"
+reward_currency = 25
+reward_medkits = 0
+reward_bandages = 2
+
+[node name="VendingMachine" parent="." instance=ExtResource("14_vending")]
+position = Vector2(365, -14)
+
+[node name="CorridorCrate" parent="." instance=ExtResource("15_crate")]
+position = Vector2(-420, 174)
+loot_id = "corridor_crate_1"
+reward_currency = 30
+reward_medkits = 0
+reward_bandages = 1
+reward_xp = 15
+
+[node name="DestructibleCrate1" parent="." instance=ExtResource("17_dprop")]
+position = Vector2(-840, 174)
+loot_id = "corridor_dprop_1"
+drop_type = "ammo_pistol"
+drop_amount = 5
+
+[node name="DestructibleCrate2" parent="." instance=ExtResource("17_dprop")]
+position = Vector2(-18, -14)
+loot_id = "corridor_dprop_2"
+drop_type = "antidote"
+drop_amount = 1
+
+[node name="DestructibleCrate3" parent="." instance=ExtResource("17_dprop")]
+position = Vector2(780, -14)
+loot_id = "corridor_dprop_3"
+drop_type = "ammo_shotgun"
+drop_amount = 2
+
+[node name="GuardPistolPickup" parent="." instance=ExtResource("18_pickup")]
+position = Vector2(-810, 26)
+pickup_type = 8
+weapon_id = "pistol"
+
+[node name="GuardAmmoPickup" parent="." instance=ExtResource("18_pickup")]
+position = Vector2(-772, 26)
+pickup_type = 5
+amount = 6
+
+[node name="GuardFlarePickup" parent="." instance=ExtResource("18_pickup")]
+position = Vector2(-736, 48)
+pickup_type = 9
+amount = 1
+
+[node name="NoticeBoardLore" parent="." instance=ExtResource("16_lore")]
+position = Vector2(-740, -16)
+lore_id = "corridor_notice_board"
+title_text = "Доска объявлений"
+body_text = "Приказ ректората №13-Б: «В связи с массовым срывом дедлайнов и аномальной активностью на кафедре зачёты переносятся в Профессорскую. Зачётные листы можно забрать у старост или в аудиториях 201 и 205»."
+xp_reward = 15
+show_sprite = false
+trigger_radius = 60.0
+prompt_text = "[E] Осмотреть Доску объявлений"
+
+[node name="EvacuationPlanLore" parent="." instance=ExtResource("16_lore")]
+position = Vector2(76, -16)
+lore_id = "corridor_evacuation_plan"
+title_text = "План эвакуации"
+body_text = "На схеме корпуса красным маркером отмечены медпункт, столовая, южные аудитории 202/204, спуск в Подвал (электрощитовая) и запасной выход на Улицу. Для запуска эвакуационной рации на улице нужно питание из подвала и ключ автобуса!"
+xp_reward = 15
+show_sprite = false
+trigger_radius = 60.0
+prompt_text = "[E] Изучить План эвакуации"
+
+[node name="GuardNPC" parent="." instance=ExtResource("9_qnpc")]
+position = Vector2(-868, 22)
+npc_id = "guard"
+
+[node name="VovaNPC" parent="." instance=ExtResource("9_qnpc")]
+position = Vector2(886, 22)
+npc_id = "vova"
+
+[node name="DoorToDorm" parent="." instance=ExtResource("10_door")]
+position = Vector2(-1001, -12)
+target_scene = "res://scenes/levels/dormitory.tscn"
+target_spawn_tag = "SpawnFromCorridor"
+door_label = "В Общежитие"
+
+[node name="SpawnFromDorm" type="Marker2D" parent="."]
+position = Vector2(-955, 48)
+
+[node name="DoorToAud201" parent="." instance=ExtResource("10_door")]
+position = Vector2(-624, -12)
+target_scene = "res://scenes/levels/lecture_room.tscn"
+target_spawn_tag = "SpawnFromCorridor"
+door_label = "В Аудиторию №201"
+
+[node name="SpawnFromAud201" type="Marker2D" parent="."]
+position = Vector2(-624, 44)
+
+[node name="DoorToMed" parent="." instance=ExtResource("10_door")]
+position = Vector2(-223, -12)
+target_scene = "res://scenes/levels/medical_room.tscn"
+target_spawn_tag = "SpawnFromCorridor"
+door_label = "В Медпункт"
+
+[node name="SpawnFromMed" type="Marker2D" parent="."]
+position = Vector2(-223, 44)
+
+[node name="DoorToCanteen" parent="." instance=ExtResource("10_door")]
+position = Vector2(219, -12)
+target_scene = "res://scenes/levels/canteen.tscn"
+target_spawn_tag = "SpawnFromCorridor"
+door_label = "В Столовую"
+
+[node name="SpawnFromCanteen" type="Marker2D" parent="."]
+position = Vector2(219, 44)
+
+[node name="DoorToAud205" parent="." instance=ExtResource("10_door")]
+position = Vector2(600, -12)
+target_scene = "res://scenes/levels/lecture_room_2.tscn"
+target_spawn_tag = "SpawnFromCorridor"
+door_label = "В Аудиторию №205"
+
+[node name="SpawnFromAud205" type="Marker2D" parent="."]
+position = Vector2(600, 44)
+
+[node name="DoorToAud202" parent="." instance=ExtResource("10_door")]
+position = Vector2(-620, 192)
+target_scene = "res://scenes/levels/lecture_room_202.tscn"
+target_spawn_tag = "SpawnFromCorridor"
+door_label = "В Аудиторию №202 (Химка)"
+
+[node name="SpawnFromAud202" type="Marker2D" parent="."]
+position = Vector2(-620, 140)
+
+[node name="DoorToBasement" parent="." instance=ExtResource("10_door")]
+position = Vector2(-200, 192)
+target_scene = "res://scenes/levels/basement_power_room.tscn"
+target_spawn_tag = "SpawnFromCorridor"
+door_label = "В Подвал (Электрощитовая)"
+
+[node name="SpawnFromBasement" type="Marker2D" parent="."]
+position = Vector2(-200, 140)
+
+[node name="DoorToStreet" parent="." instance=ExtResource("10_door")]
+position = Vector2(220, 192)
+target_scene = "res://scenes/levels/street.tscn"
+target_spawn_tag = "SpawnFromCorridor"
+door_label = "На Улицу (Выход)"
+
+[node name="SpawnFromStreet" type="Marker2D" parent="."]
+position = Vector2(220, 140)
+
+[node name="DoorToAud204" parent="." instance=ExtResource("10_door")]
+position = Vector2(640, 192)
+target_scene = "res://scenes/levels/lecture_room_204.tscn"
+target_spawn_tag = "SpawnFromCorridor"
+door_label = "В Аудиторию №204"
+
+[node name="SpawnFromAud204" type="Marker2D" parent="."]
+position = Vector2(640, 140)
+
+[node name="DoorToProfessors" parent="." instance=ExtResource("10_door")]
+position = Vector2(1007, -12)
+target_scene = "res://scenes/levels/professors_room.tscn"
+target_spawn_tag = "SpawnFromCorridor"
+door_label = "В Профессорскую (БОСС)"
+
+[node name="SpawnFromProf" type="Marker2D" parent="."]
+position = Vector2(955, 48)
+
+[node name="FlickerLamp1" type="Node2D" parent="."]
+position = Vector2(-820, -210)
+script = ExtResource("13_flicker")
+base_alpha = 0.24
+flicker_chance = 0.14
+light_scale = 1.25
+
+[node name="FlickerLamp2" type="Node2D" parent="."]
+position = Vector2(-410, -210)
+script = ExtResource("13_flicker")
+base_alpha = 0.22
+flicker_chance = 0.12
+light_scale = 1.25
+
+[node name="FlickerLamp3" type="Node2D" parent="."]
+position = Vector2(0, -210)
+script = ExtResource("13_flicker")
+base_alpha = 0.24
+flicker_chance = 0.16
+light_scale = 1.25
+
+[node name="FlickerLamp4" type="Node2D" parent="."]
+position = Vector2(410, -210)
+script = ExtResource("13_flicker")
+base_alpha = 0.22
+flicker_chance = 0.12
+light_scale = 1.25
+
+[node name="FlickerLamp5" type="Node2D" parent="."]
+position = Vector2(820, -210)
+script = ExtResource("13_flicker")
+base_alpha = 0.26
+flicker_chance = 0.18
+light_scale = 1.25
+
+[node name="Zombie1" parent="." instance=ExtResource("5_zombie")]
+position = Vector2(-720, 72)
+
+[node name="Zombie2" parent="." instance=ExtResource("6_runner")]
+position = Vector2(-500, 108)
+
+[node name="Zombie3" parent="." instance=ExtResource("5_zombie")]
+position = Vector2(-280, 128)
+
+[node name="Zombie4" parent="." instance=ExtResource("8_spitter")]
+position = Vector2(-60, 88)
+
+[node name="Zombie5" parent="." instance=ExtResource("6_runner")]
+position = Vector2(160, 88)
+
+[node name="Zombie6" parent="." instance=ExtResource("7_brute")]
+position = Vector2(480, 125)
+
+[node name="Zombie7" parent="." instance=ExtResource("5_zombie")]
+position = Vector2(740, 72)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(-955, 48)
+
+[node name="PhoneMenu" parent="." instance=ExtResource("12_phone")]

@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/enemies/zombie_runner.gd" id="1_runner"]
+[ext_resource type="Texture2D" path="res://assets/sprites/zombie_student_sheet.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 95, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1"]
+atlas = ExtResource("2_tex")
+region = Rect2(95, 0, 95, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2"]
+atlas = ExtResource("2_tex")
+region = Rect2(190, 0, 95, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3"]
+atlas = ExtResource("2_tex")
+region = Rect2(285, 0, 95, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4"]
+atlas = ExtResource("2_tex")
+region = Rect2(380, 0, 95, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5"]
+atlas = ExtResource("2_tex")
+region = Rect2(475, 0, 95, 130)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_runner"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 11.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 12.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(52, 86)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 30.0
+
+[node name="ZombieRunner" type="CharacterBody2D" groups=["enemies", "enemy"]]
+z_index = 1
+y_sort_enabled = true
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_runner")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+position = Vector2(0, 40)
+color = Color(0, 0, 0, 0.36)
+polygon = PackedVector2Array(-18, 0, -12, -5, 12, -5, 18, 0, 12, 5, -12, 5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.71, 0.78)
+sprite_frames = SubResource("SpriteFrames_runner")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 32)
+shape = SubResource("CircleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 64
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("CircleShape2D_attack")
+
+[node name="BloodParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 14
+lifetime = 0.35
+one_shot = true
+explosiveness = 0.92
+spread = 180.0
+gravity = Vector2(0, 140)
+initial_velocity_min = 60.0
+initial_velocity_max = 160.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(0.78, 0.06, 0.08, 1)
