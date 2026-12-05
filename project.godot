@@ -17,6 +17,9 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+SceneTransition="*res://autoloads/scene_transition.gd"
+QuestManager="*res://autoloads/quest_manager.gd"
+GameManager="*res://autoloads/game_manager.gd"
 AudioManager="*res://autoloads/audio_manager.gd"
 GameState="*res://autoloads/game_state.gd"
 SaveManager="*uid://brku170bjeww7"
