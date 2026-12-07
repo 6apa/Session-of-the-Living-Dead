@@ -3,4 +3,8 @@
 export.cfg
 export_presets.cfg
 agylog.md
+builds/
+*.zip
+*.exe
+*.x86_64
 
