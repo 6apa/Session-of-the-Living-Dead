@@ -1,43 +1,79 @@
-# Сессия живых мертвецов/Session of the Living Dead
+# Сессия живых мертвецов / Session of the Living Dead
 
-:video_game:2D RPG на Godot 4 (GDScript). Семестровый проект.
+🎮 **2D RPG на Godot 4 (GDScript)** — семестровый проект.
 
-## Стек🗐
-- Godot 4.x
-- GDScript
+![Демонстрация геймплея](docs/mvp-demo.gif)
 
-## Команда👩🏻‍💻
+---
+
+## 📦 Скачать и запустить (Релиз v1.0.0)
+
+Готовые билды для **Windows** и **Linux** уже собраны и не требуют установки Godot:
+
+1. Перейдите на страницу **[Releases (v1.0.0)](https://github.com/6apa/Session-of-the-Living-Dead/releases/tag/v1.0.0)**.
+2. Скачайте архив **`SessionOfTheLivingDead_Release.zip`** (92.9 MB) и распакуйте его.
+3. Внутри архива находятся две версии игры — запустите нужную для вашей ОС:
+   - **Windows:** запустите файл `.exe` (если сработает защита SmartScreen, нажмите *«Подробнее» → «Выполнить в любом случае»*).
+   - **Linux:** запустите файл `.x86_64`.
+
+<details>
+<summary>💡 Подсказка по запуску на Linux (если файл не открывается)</summary>
+
+После распаковки `.zip`-архива система может сбросить права на запуск файла. Исправить это можно двумя способами:
+
+* **Через интерфейс:** кликните правой кнопкой мыши по файлу `.x86_64` → **Свойства** → вкладка **Права** → поставьте галочку **«Разрешить выполнение файла как программы»**.
+* **Через терминал** (в папке с распакованной игрой):
+  ```bash
+  chmod +x *.x86_64
+  ./*.x86_64
+  ```
+</details>
+
+### 🎮 Управление
+- **`W` `A` `S` `D`** — передвижение персонажа
+- **`ЛКМ`** — удар / атака
+- **`E`** — взаимодействие (диалоги, объекты)
+
+---
+
+## 🛠 Стек технологий
+- **Движок:** Godot Engine `4.7.2.stable` (Standard)
+- **Язык:** GDScript
+- **Целевые платформы (билды):** Windows, Linux
+
+---
+
+## 📄 Документация и материалы
+- 📊 **[Репозиторий с презентацией и отчётом по проекту](https://github.com/6apa/report-presentation)**
+
+---
+
+## 💻 Сборка из исходного кода
+
+### Требования
+- **Godot Engine** версии `4.7.2.stable` (Standard / GDScript)
+- ОС: Windows / Linux *(запуск из редактора также возможен на macOS)*
+
+### Запуск в редакторе
+1. Склонируйте репозиторий:
+   ```bash
+   git clone [https://github.com/6apa/Session-of-the-Living-Dead.git](https://github.com/6apa/Session-of-the-Living-Dead.git)
+   cd Session-of-the-Living-Dead
+   ```
+2. Откройте **Godot Engine**, нажмите **Import** и выберите файл `project.godot`.
+3. Запустите проект клавишей **`F5`** (или **`F6`** для запуска текущей открытой сцены).
+
+### Экспорт исполняемого файла
+1. В редакторе Godot откройте меню **Project → Export...**.
+2. Выберите целевую платформу (**Windows Desktop** или **Linux/X11**). При необходимости установите *Export Templates* для версии `4.7.2.stable`.
+3. Нажмите **Export Project**, укажите путь сохранения и при необходимости снимите галочку **Export With Debug** для релизной сборки.
+
+---
+
+## 👩🏻‍💻 Команда проекта
 
 <!-- CONTRIBUTORS_STATS:START -->
 - Бара (`6apa`) — **45.0%** (18 коммитов)
 - Vladimir Sidorov (`S1dorok`) — **40.0%** (16 коммитов)
 - `github-actions[bot]` — **15.0%** (6 коммитов)
 <!-- CONTRIBUTORS_STATS:END -->
-
-![Демонстрация MVP](docs/mvp-demo.gif)
-
-## Сборка и запуск (MVP)
-
-### Требования
-- **Godot Engine** `4.7.2.stable` (Standard / GDScript)
-- ОС: Windows / Linux / macOS
-
-### Запуск из редактора
-1. Склонируйте репозиторий:
-   ```bash
-   git clone [https://github.com/6apa/Session-of-the-Living-Dead.git](https://github.com/6apa/Session-of-the-Living-Dead.git)
-   cd Session-of-the-Living-Dead
-
-2. Откройте Godot Engine, нажмите Import и выберите файл project.godot.
-
-3 .Запустите проект клавишей F5 (или F6 для запуска текущей открытой сцены)
-
-
-
-##Сборка исполняемого файла (экспорт)
-
-	1. В редакторе Godot откройте Project → Export....
-
-	2. Выберите целевую платформу (например, Windows Desktop или Linux/X11). При необходимости установите Export Templates для версии 4.7.2.stable.
-
-	3. Нажмите Export Project, выберите путь для сборки и при необходимости снимите Export With Debug для релизного билда.
