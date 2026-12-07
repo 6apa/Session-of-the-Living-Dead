@@ -73,7 +73,7 @@
 ## 👩🏻‍💻 Команда проекта
 
 <!-- CONTRIBUTORS_STATS:START -->
-- Бара (`6apa`) — **45.0%** (18 коммитов)
-- Vladimir Sidorov (`S1dorok`) — **40.0%** (16 коммитов)
-- `github-actions[bot]` — **15.0%** (6 коммитов)
+- Бара (`6apa`) — **44.4%** (20 коммитов)
+- Vladimir Sidorov (`S1dorok`) — **40.0%** (18 коммитов)
+- `github-actions[bot]` — **15.6%** (7 коммитов)
 <!-- CONTRIBUTORS_STATS:END -->
