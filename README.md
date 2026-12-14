@@ -297,6 +297,7 @@ Session-of-the-Living-Dead/
 ### 📊 Статистика коммитов
 
 <!-- CONTRIBUTORS_STATS:START -->
-- Бара (`6apa`) — **45.0%** (18 коммитов)
-- Vladimir Sidorov (`S1dorok`) — **40.0%** (16 коммитов)
+- Бара (`6apa`) — **45.7%** (21 коммитов)
+- Vladimir Sidorov (`S1dorok`) — **39.1%** (18 коммитов)
+- `github-actions[bot]` — **15.2%** (7 коммитов)
 <!-- CONTRIBUTORS_STATS:END -->
